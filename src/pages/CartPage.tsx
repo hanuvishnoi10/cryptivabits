@@ -8,6 +8,7 @@ export const CartPage: React.FC = () => {
   const { items, subtotal, updateQty, removeItem, clearCart } = useCart();
   const { t } = useLanguage();
   const [checkedOut, setCheckedOut] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   return (
     <div className="cb-subpage">
@@ -220,12 +221,61 @@ export const CartPage: React.FC = () => {
                 <span>Total</span>
                 <span>${subtotal.toFixed(2)} USD</span>
               </div>
+              <label
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: 10,
+                  marginBottom: 18,
+                  padding: '12px 14px',
+                  borderRadius: 10,
+                  background: '#F8F6FB',
+                  border: '1px solid #E2DFE6',
+                  fontSize: 13.5,
+                  lineHeight: 1.55,
+                  color: '#463A55',
+                  cursor: 'pointer',
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={agreedToTerms}
+                  onChange={(e) => setAgreedToTerms(e.target.checked)}
+                  style={{ marginTop: 3, accentColor: '#281A39', flexShrink: 0 }}
+                />
+                <span>
+                  I have read and agree to the{' '}
+                  <Link to="/terms-and-conditions" style={{ color: '#281A39', fontWeight: 600, textDecoration: 'underline' }}>
+                    Cryptiva Terms and Conditions
+                  </Link>{' '}
+                  and the linked{' '}
+                  <Link to="/shipping-policy" style={{ color: '#281A39', fontWeight: 600, textDecoration: 'underline' }}>
+                    Shipping
+                  </Link>
+                  ,{' '}
+                  <Link to="/terms-and-conditions#section-12" style={{ color: '#281A39', fontWeight: 600, textDecoration: 'underline' }}>
+                    Cancellation
+                  </Link>
+                  ,{' '}
+                  <Link to="/return-refund-warranty-policy" style={{ color: '#281A39', fontWeight: 600, textDecoration: 'underline' }}>
+                    Returns and Refunds
+                  </Link>
+                  , and{' '}
+                  <Link to="/privacy-policy" style={{ color: '#281A39', fontWeight: 600, textDecoration: 'underline' }}>
+                    Privacy
+                  </Link>{' '}
+                  policies in the versions presented to me at checkout, and understand that Cryptiva may use third-party suppliers and fulfilment partners without removing statutory obligations.
+                </span>
+              </label>
+
               <button
                 type="button"
                 className="cb-btn-primary"
+                disabled={!agreedToTerms}
                 style={{ width: '100%' }}
                 onClick={() => {
                   clearCart();
+                  setAgreedToTerms(false);
                   setCheckedOut(true);
                 }}
               >

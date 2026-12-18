@@ -89,8 +89,13 @@ export const RichDocRenderer: React.FC<{ blocks: DocBlock[] }> = ({ blocks }) =>
           );
         }
         if (kind === 'h2') {
+          const secMatch = text.match(/^(\d+)\.\s/);
           return (
-            <h2 key={idx} style={{ marginTop: idx === 0 ? 0 : 26, fontSize: 22 }}>
+            <h2
+              key={idx}
+              id={secMatch ? `section-${secMatch[1]}` : undefined}
+              style={{ marginTop: idx === 0 ? 0 : 28, fontSize: 22, scrollMarginTop: 90 }}
+            >
               {renderInlineMarkdown(text)}
             </h2>
           );
