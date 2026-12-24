@@ -45,10 +45,10 @@ export const Footer: React.FC = () => {
                 <img src="/media/img/11062b_c67939a99eaf442d95d3f851857ceedf~mv2.png" alt="YouTube" />
               </a>
               <a
-                href="https://www.instagram.com"
+                href="https://www.instagram.com/cryptivabits/"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Cryptiva Bits Instagram"
+                aria-label="Cryptiva Bits Instagram @cryptivabits"
               >
                 <img src="/media/img/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png" alt="Instagram" />
               </a>
@@ -88,6 +88,17 @@ export const Footer: React.FC = () => {
             <h4>{t('Support', '客戶支援')}</h4>
             <div className="cb-footer-links">
               <Link to="/faq">{t('FAQ', '常見問題')}</Link>
+              <Link to="/contact">{t('Contact Us', '聯絡我們')}</Link>
+              <a
+                href="https://www.instagram.com/cryptivabits/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Instagram: @cryptivabits
+              </a>
+              <a href="tel:+639481466045">
+                {t('Phone / WhatsApp: +63 948 146 6045', '電話 / WhatsApp：+63 948 146 6045')}
+              </a>
               <a
                 href="https://discord.com"
                 target="_blank"

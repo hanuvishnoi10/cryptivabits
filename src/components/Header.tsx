@@ -39,6 +39,7 @@ export const Header: React.FC = () => {
     { to: '/pricing-plans/list', label: t('AI Plan', 'AI 方案'), end: false },
     { to: '/faq', label: t('FAQ', '常見問題'), end: false },
     { to: '/importantnotice', label: t('Important Notice', '重要須知'), end: false },
+    { to: '/contact', label: t('Contact', '聯絡我們'), end: false },
   ];
 
   return (

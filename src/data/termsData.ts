@@ -582,7 +582,7 @@ export const TERMS_BLOCKS: DocBlock[] = [
   { kind: 'h3', text: '19.1 First contact' },
   {
     kind: 'p',
-    text: 'Customers should first contact Cryptiva using the email address (support@cryptivabits.com), phone number or complaint form displayed on the Website. Please include the Order number, contact details, issue summary and relevant evidence.',
+    text: 'Customers should first contact Cryptiva via our [Contact Page](/contact), email (support@cryptivabits.com), phone (+63 948 146 6045), or Instagram (@cryptivabits). Please include the Order number, contact details, issue summary and relevant evidence.',
   },
   { kind: 'h3', text: '19.2 Grievance officer' },
   {
@@ -649,6 +649,6 @@ export const TERMS_BLOCKS: DocBlock[] = [
   { kind: 'h3', text: '20.7 Seller information' },
   {
     kind: 'p',
-    text: 'Website: https://cryptiva.in. Trade name: Cryptiva. Support & Contact: support@cryptivabits.com. Cryptiva is the trading name used for this online store. Complete verified legal business entity name, principal geographic business address, customer-care phone/email, and designated grievance officer details are published on the Website’s Contact / Legal Disclosure section before live orders are accepted.',
+    text: 'Website: https://cryptiva.in. Trade name: Cryptiva / Cryptiva Bits. Support & Contact: Phone +63 948 146 6045 · Instagram @cryptivabits · Email support@cryptivabits.com ([Contact Page](/contact)). Complete verified legal business entity name, principal geographic business address, and designated grievance officer details are maintained on the Website before accepting live commercial orders.',
   },
 ];
