@@ -23,7 +23,16 @@ export const HomePage: React.FC = () => {
   const [slidePaused, setSlidePaused] = useState(false);
 
   const [carouselStart, setCarouselStart] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 600 : false,
+  );
   const visibleCount = 4;
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth <= 600);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   useEffect(() => {
     if (slidePaused) return;
@@ -39,27 +48,18 @@ export const HomePage: React.FC = () => {
     setSlideIdx((nextIdx + SLIDE_COUNT) % SLIDE_COUNT);
   };
 
-  const visibleVideos = Array.from({ length: visibleCount }, (_, offset) => {
-    return VOD_ITEMS[(carouselStart + offset) % VOD_ITEMS.length];
-  });
+  const visibleVideos = isMobile
+    ? VOD_ITEMS
+    : Array.from({ length: visibleCount }, (_, offset) => {
+        return VOD_ITEMS[(carouselStart + offset) % VOD_ITEMS.length];
+      });
 
   const slideAnimClass = slideDir === 'next' ? 'cb-slide-anim-next' : 'cb-slide-anim-prev';
 
   return (
     <div>
-      {/* 1. HERO SECTION */}
+      {/* 1. MINIMAL HERO SECTION */}
       <section className="cb-hero">
-        <video
-          className="cb-hero-video"
-          src="/media/video/hero_bg.mp4"
-          poster="/media/img/11062b_de46667dfdba445994e2b216a91629aff000.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
-        <div className="cb-hero-overlay" />
-
         <div className="cb-hero-inner">
           <div className="cb-hero-visual-row">
             <h1 className="cb-hero-title">
@@ -68,9 +68,11 @@ export const HomePage: React.FC = () => {
               Bits
             </h1>
             <img
-              src="/media/img/hero_device_cutout.png"
+              src="/media/img/hero_device_cutout.webp"
               alt="Cryptiva Bits AI Scientific Calculator"
               className="cb-hero-calc-img"
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
 
@@ -81,9 +83,17 @@ export const HomePage: React.FC = () => {
             {t('Reimagine a Calculator.', '重新定義計算機。')}
           </p>
 
-          <Link to="/product-page/ai-calculator-with-camera" className="cb-btn-primary">
-            {t('Shop Now', '立即選購')}
-          </Link>
+          <div
+            className="cb-hero-ctas"
+            style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}
+          >
+            <Link to="/product-page/ai-calculator-with-camera" className="cb-btn-primary">
+              {t('Shop Now', '立即選購')}
+            </Link>
+            <Link to="/pricing-plans/list" className="cb-btn-secondary">
+              {t('AI Plan', 'AI 方案', 'Planong AI')}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -171,8 +181,8 @@ export const HomePage: React.FC = () => {
                 maxWidth: 1100,
                 width: '100%',
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: 44,
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))',
+                gap: 'clamp(24px, 4vw, 44px)',
                 alignItems: 'center',
               }}
             >
@@ -182,7 +192,7 @@ export const HomePage: React.FC = () => {
                     fontSize: 'clamp(36px, 4.4vw, 54px)',
                     fontWeight: 700,
                     lineHeight: 1.08,
-                    color: '#281A39',
+                    color: '#141413',
                     margin: '0 0 22px',
                   }}
                 >
@@ -192,7 +202,7 @@ export const HomePage: React.FC = () => {
                   style={{
                     fontSize: 20,
                     lineHeight: 1.55,
-                    color: '#281A39',
+                    color: '#141413',
                     margin: '0 0 18px',
                     fontWeight: 500,
                   }}
@@ -206,7 +216,7 @@ export const HomePage: React.FC = () => {
                   style={{
                     fontSize: 17,
                     lineHeight: 1.6,
-                    color: '#463A55',
+                    color: '#3A3935',
                     margin: '0 0 28px',
                   }}
                 >
@@ -239,13 +249,13 @@ export const HomePage: React.FC = () => {
 
               <div style={{ display: 'flex', justifyContent: 'center' }}>
                 <img
-                  src="/media/img/slide1_device.png"
+                  src="/media/img/slide1_device.webp"
                   alt="Cryptiva Bits AI Screen"
                   style={{
                     maxHeight: 540,
                     width: 'auto',
                     maxWidth: '100%',
-                    filter: 'drop-shadow(0 24px 36px rgba(40, 26, 57, 0.22))',
+                    filter: 'drop-shadow(0 24px 36px rgba(20, 20, 19, 0.22))',
                   }}
                 />
               </div>
@@ -267,8 +277,8 @@ export const HomePage: React.FC = () => {
                 maxWidth: 1120,
                 width: '100%',
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: 44,
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))',
+                gap: 'clamp(24px, 4vw, 44px)',
                 alignItems: 'center',
               }}
             >
@@ -276,9 +286,9 @@ export const HomePage: React.FC = () => {
                 style={{
                   background: 'rgba(255, 255, 255, 0.88)',
                   backdropFilter: 'blur(10px)',
-                  padding: '38px 34px',
-                  borderRadius: 20,
-                  boxShadow: '0 14px 36px rgba(40, 26, 57, 0.1)',
+                  padding: 'clamp(22px, 4vw, 38px) clamp(18px, 3.5vw, 34px)',
+                  borderRadius: 4,
+                  boxShadow: '0 14px 36px rgba(20, 20, 19, 0.1)',
                 }}
               >
                 <h2
@@ -286,7 +296,7 @@ export const HomePage: React.FC = () => {
                     fontSize: 'clamp(32px, 4vw, 48px)',
                     fontWeight: 700,
                     lineHeight: 1.12,
-                    color: '#281A39',
+                    color: '#141413',
                     margin: '0 0 24px',
                   }}
                 >
@@ -301,7 +311,7 @@ export const HomePage: React.FC = () => {
                     gap: 14,
                     fontSize: 18,
                     lineHeight: 1.55,
-                    color: '#281A39',
+                    color: '#141413',
                   }}
                 >
                   <li>
@@ -329,7 +339,7 @@ export const HomePage: React.FC = () => {
                 }}
               >
                 <img
-                  src="/media/img/slide2_front.png"
+                  src="/media/img/slide2_front.webp"
                   alt="Cryptiva Bits 4K Camera Preview"
                   style={{
                     maxHeight: 480,
@@ -338,7 +348,7 @@ export const HomePage: React.FC = () => {
                   }}
                 />
                 <img
-                  src="/media/img/slide2_back.png"
+                  src="/media/img/slide2_back.webp"
                   alt="Cryptiva Bits Rear Camera Sensor"
                   style={{
                     maxHeight: 450,
@@ -399,7 +409,7 @@ export const HomePage: React.FC = () => {
                   style={{
                     position: 'relative',
                     width: 'min(520px, 92vw)',
-                    borderRadius: 14,
+                    borderRadius: 4,
                     overflow: 'hidden',
                     boxShadow: '0 22px 44px rgba(0,0,0,0.34)',
                   }}
@@ -428,7 +438,7 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <img
-                  src="/media/img/slide3_chatroom_phone.png"
+                  src="/media/img/slide3_chatroom_phone.webp"
                   alt="Mobile Chatroom View"
                   style={{
                     maxHeight: 370,
@@ -437,7 +447,7 @@ export const HomePage: React.FC = () => {
                   }}
                 />
                 <img
-                  src="/media/img/slide3_chatroom_calc.png"
+                  src="/media/img/slide3_chatroom_calc.webp"
                   alt="Calculator Chatroom Screen"
                   style={{
                     maxHeight: 370,
@@ -465,13 +475,13 @@ export const HomePage: React.FC = () => {
                   style={{
                     fontSize: 'clamp(32px, 4vw, 48px)',
                     fontWeight: 700,
-                    color: '#281A39',
+                    color: '#141413',
                     margin: '0 0 10px',
                   }}
                 >
                   {t('Study Files, Always Within Reach.', '學習檔案，隨時觸手可及。')}
                 </h2>
-                <p style={{ fontSize: 19, color: '#463A55', margin: 0 }}>
+                <p style={{ fontSize: 19, color: '#3A3935', margin: 0 }}>
                   {t(
                     'Keep notes, formulas, and references on Cryptiva Bits.',
                     '將筆記、公式與參考資料保存在 Cryptiva Bits。',
@@ -494,15 +504,15 @@ export const HomePage: React.FC = () => {
                     alt="Cryptiva Bits Study Files Panel"
                     style={{
                       width: '100%',
-                      borderRadius: 14,
-                      boxShadow: '0 16px 36px rgba(40, 26, 57, 0.16)',
+                      borderRadius: 4,
+                      boxShadow: '0 16px 36px rgba(20, 20, 19, 0.16)',
                       marginBottom: 16,
                     }}
                   />
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                     <span
                       style={{
-                        background: '#281A39',
+                        background: '#141413',
                         color: '#FFFFFF',
                         padding: '8px 14px',
                         borderRadius: 999,
@@ -515,8 +525,8 @@ export const HomePage: React.FC = () => {
                     <span
                       style={{
                         background: '#FFFFFF',
-                        color: '#281A39',
-                        border: '1px solid #C3BFC7',
+                        color: '#141413',
+                        border: '1px solid #C6C2B8',
                         padding: '8px 14px',
                         borderRadius: 999,
                         fontSize: 14,
@@ -528,21 +538,23 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+                <div style={{ display: 'flex', gap: 16, alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' }}>
                   <img
-                    src="/media/img/slide4_file_back.png"
+                    src="/media/img/slide4_file_back.webp"
                     alt="File viewer on calculator"
                     style={{
                       maxHeight: 420,
+                      maxWidth: '46%',
                       width: 'auto',
                       filter: 'drop-shadow(0 18px 28px rgba(0,0,0,0.22))',
                     }}
                   />
                   <img
-                    src="/media/img/slide4_file_front.png"
+                    src="/media/img/slide4_file_front.webp"
                     alt="Offline formula list"
                     style={{
                       maxHeight: 440,
+                      maxWidth: '46%',
                       width: 'auto',
                       filter: 'drop-shadow(0 18px 28px rgba(0,0,0,0.22))',
                     }}
@@ -567,7 +579,7 @@ export const HomePage: React.FC = () => {
                 style={{
                   fontSize: 'clamp(32px, 4vw, 48px)',
                   fontWeight: 700,
-                  color: '#281A39',
+                  color: '#141413',
                   margin: '0 0 28px',
                 }}
               >
@@ -577,7 +589,7 @@ export const HomePage: React.FC = () => {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))',
                   gap: 24,
                   alignItems: 'start',
                 }}
@@ -585,12 +597,12 @@ export const HomePage: React.FC = () => {
                 <div
                   style={{
                     background: 'rgba(255,255,255,0.92)',
-                    borderRadius: 16,
+                    borderRadius: 4,
                     padding: 18,
-                    boxShadow: '0 10px 28px rgba(40,26,57,0.1)',
+                    boxShadow: '0 10px 28px rgba(20,20,19,0.1)',
                   }}
                 >
-                  <p style={{ fontWeight: 700, fontSize: 18, margin: '0 0 12px', color: '#281A39' }}>
+                  <p style={{ fontWeight: 700, fontSize: 18, margin: '0 0 12px', color: '#141413' }}>
                     {t('Password-lock your AI mode', '為您的 AI 模式設定密碼鎖定')}
                   </p>
                   <video
@@ -607,12 +619,12 @@ export const HomePage: React.FC = () => {
                 <div
                   style={{
                     background: 'rgba(255,255,255,0.92)',
-                    borderRadius: 16,
+                    borderRadius: 4,
                     padding: 18,
-                    boxShadow: '0 10px 28px rgba(40,26,57,0.1)',
+                    boxShadow: '0 10px 28px rgba(20,20,19,0.1)',
                   }}
                 >
-                  <p style={{ fontWeight: 700, fontSize: 18, margin: '0 0 12px', color: '#281A39' }}>
+                  <p style={{ fontWeight: 700, fontSize: 18, margin: '0 0 12px', color: '#141413' }}>
                     {t('One tap to switch back', '一鍵迅速切換回傳統模式')}
                   </p>
                   <video
@@ -628,12 +640,12 @@ export const HomePage: React.FC = () => {
                 <div
                   style={{
                     background: 'rgba(255,255,255,0.92)',
-                    borderRadius: 16,
+                    borderRadius: 4,
                     padding: 18,
-                    boxShadow: '0 10px 28px rgba(40,26,57,0.1)',
+                    boxShadow: '0 10px 28px rgba(20,20,19,0.1)',
                   }}
                 >
-                  <p style={{ fontWeight: 700, fontSize: 18, margin: '0 0 12px', color: '#281A39' }}>
+                  <p style={{ fontWeight: 700, fontSize: 18, margin: '0 0 12px', color: '#141413' }}>
                     {t('Instant Calculator Mode', '瞬時切換標準計算模式')}
                   </p>
                   <video
@@ -664,7 +676,7 @@ export const HomePage: React.FC = () => {
                 maxWidth: 780,
                 width: '100%',
                 textAlign: 'center',
-                background: 'rgba(18, 12, 26, 0.56)',
+                background: 'rgba(20, 20, 19, 0.56)',
                 backdropFilter: 'blur(8px)',
                 borderRadius: 22,
                 padding: '48px 36px',
@@ -689,7 +701,7 @@ export const HomePage: React.FC = () => {
                   '熟悉點陣螢幕、清脆實體按鍵與滑蓋手感',
                 )}
               </p>
-              <p style={{ fontSize: 20, fontWeight: 700, color: '#BDE9FB', margin: 0 }}>
+              <p style={{ fontSize: 20, fontWeight: 700, color: '#D9481E', margin: 0 }}>
                 {t('We kept everything that mattered', '重要的一切，我們全數保留')}
               </p>
             </div>
@@ -763,11 +775,16 @@ export const HomePage: React.FC = () => {
                 {t(
                   'A classic scientific calculator exterior housing 4K vision, multiple frontier AI models, LaTeX display, real-time Chatroom, and cloud study files.',
                   '經典科學計算機外觀內藏 4K 鏡頭、多款旗艦 AI 模型、LaTeX 排版顯示、即時聊天室與雲端學習檔案系統。',
+                  'Klasikong hitsura ng scientific calculator na may 4K camera, maraming AI model, LaTeX display, real-time Chatroom, at cloud study files.',
                 )}
               </p>
             </div>
             <div className="cb-data-date">
-              {lang === 'zh' ? '數據更新：2026 年 12 月' : 'Data updated: Dec 2026'}
+              {lang === 'zh'
+                ? '數據更新：2026 年 12 月'
+                : lang === 'fil'
+                  ? 'Na-update ang data: Dis 2026'
+                  : 'Data updated: Dec 2026'}
             </div>
           </ScrollReveal>
         </div>
@@ -803,7 +820,7 @@ export const HomePage: React.FC = () => {
                   onClick={() => setActiveVideo(vid)}
                 >
                   <div className="cb-video-thumb">
-                    <img src={vid.thumbSrc} alt={vid.title} />
+                    <img src={vid.thumbSrc} alt={vid.title} loading="lazy" decoding="async" />
                     <div className="cb-video-play-overlay">
                       <span className="cb-play-circle">
                         <Play size={18} fill="currentColor" style={{ marginLeft: 2 }} />
@@ -827,35 +844,19 @@ export const HomePage: React.FC = () => {
               <ChevronRight size={22} />
             </button>
           </div>
-
-          <div style={{ textAlign: 'center', marginTop: 34 }}>
-            <a
-              href="https://www.youtube.com/@CryptivaBits/shorts"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cb-btn-secondary"
-            >
-              {t('More videos on Youtube', '前往 YouTube 觀看更多影片')}
-            </a>
-          </div>
         </div>
       </section>
 
-      {/* 6. SPECIAL OFFER BANNER */}
+      {/* 6. MINIMAL SPECIAL OFFER CARD */}
       <section className="cb-offer-section">
-        <img
-          src="/media/img/3b88d4_408c0f5f51cf4b229c69e21d212dae99~mv2.png"
-          alt="Cryptiva Bits Special Offer"
-          className="cb-offer-bg-img"
-        />
-
         <ScrollReveal>
           <div className="cb-offer-content">
             <h2 className="cb-offer-title">{t('Special Offer Now', '限時特別優惠')}</h2>
             <p className="cb-offer-sub">
               {t(
-                'Buy a Cryptiva Bits+ and get a Free 30-Day AI Plan',
-                '購買 Cryptiva Bits+ 立即免費獲得 30 天 AI 方案',
+                'Buy a Cryptiva Bits+ and get a Free 365-Day AI Plan',
+                '購買 Cryptiva Bits+ 立即免費獲得 365 天 AI 方案',
+                'Bumili ng Cryptiva Bits+ at makakuha ng Libreng 365-Araw na Planong AI',
               )}
             </p>
             <p className="cb-offer-note">
@@ -864,7 +865,7 @@ export const HomePage: React.FC = () => {
                 '只需在後台控制面板輸入裝置 ID 即可領取。方案將於購買後立即啟用。',
               )}
             </p>
-            <Link to="/product-page/ai-calculator-with-camera" className="cb-btn-primary">
+            <Link to="/product-page/ai-calculator-with-camera" className="cb-btn-primary cb-offer-cta">
               {t('Shop Now', '立即購買')}
             </Link>
           </div>

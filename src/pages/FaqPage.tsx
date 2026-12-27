@@ -25,7 +25,7 @@ const renderRuns = (runs: FaqRun[]) =>
         <Link
           key={idx}
           to={run.link}
-          style={{ color: '#281A39', textDecoration: 'underline', fontWeight: 600 }}
+          style={{ color: '#141413', textDecoration: 'underline', fontWeight: 600 }}
         >
           {node}
         </Link>
@@ -35,7 +35,7 @@ const renderRuns = (runs: FaqRun[]) =>
           href={run.link}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: '#281A39', textDecoration: 'underline', fontWeight: 600 }}
+          style={{ color: '#141413', textDecoration: 'underline', fontWeight: 600 }}
         >
           {node}
         </a>
@@ -95,7 +95,7 @@ export const FaqPage: React.FC = () => {
           <h1 style={{ fontSize: 'clamp(32px, 4.5vw, 48px)', fontWeight: 700, margin: '0 0 12px' }}>
             {t('Frequently Asked Questions', '常見問題與支援')}
           </h1>
-          <p style={{ fontSize: 16, color: '#5C5168', margin: '0 0 24px' }}>
+          <p style={{ fontSize: 16, color: '#575550', margin: '0 0 24px' }}>
             {t(
               'Find answers about setup, Wi-Fi & 4G hotspots, AI credits, camera settings, battery, and shipping.',
               '快速瀏覽系統設定、Wi-Fi 與 4G 熱點、AI 點數、相機解析度、電池與出貨等問題。',
@@ -111,7 +111,7 @@ export const FaqPage: React.FC = () => {
                 left: 16,
                 top: '50%',
                 transform: 'translateY(-50%)',
-                color: '#8F8898',
+                color: '#72706B',
               }}
             />
             <input
@@ -125,10 +125,10 @@ export const FaqPage: React.FC = () => {
                 height: 46,
                 padding: '0 42px 0 44px',
                 borderRadius: 999,
-                border: '1px solid #C3BFC7',
+                border: '1px solid #C6C2B8',
                 background: '#FFFFFF',
                 fontSize: 15,
-                boxShadow: '0 4px 14px rgba(40,26,57,0.05)',
+                boxShadow: '0 4px 14px rgba(20,20,19,0.05)',
               }}
             />
             {query && (
@@ -144,7 +144,7 @@ export const FaqPage: React.FC = () => {
                   background: 'transparent',
                   border: 'none',
                   cursor: 'pointer',
-                  color: '#5C5168',
+                  color: '#575550',
                 }}
               >
                 <X size={17} />
@@ -183,9 +183,9 @@ export const FaqPage: React.FC = () => {
                   style={{
                     padding: '9px 18px',
                     borderRadius: 999,
-                    border: active ? '1px solid #281A39' : '1px solid #D5D1DC',
-                    background: active ? '#281A39' : '#FFFFFF',
-                    color: active ? '#FFFFFF' : '#281A39',
+                    border: active ? '1px solid #141413' : '1px solid #D8D5CD',
+                    background: active ? '#141413' : '#FFFFFF',
+                    color: active ? '#FFFFFF' : '#141413',
                     fontSize: 14,
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -203,13 +203,13 @@ export const FaqPage: React.FC = () => {
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: 16,
-            boxShadow: '0 4px 20px rgba(40, 26, 57, 0.06)',
+            borderRadius: 4,
+            boxShadow: '0 4px 20px rgba(20, 20, 19, 0.06)',
             overflow: 'hidden',
           }}
         >
           {filteredQuestions.length === 0 ? (
-            <div style={{ padding: 48, textAlign: 'center', color: '#5C5168' }}>
+            <div style={{ padding: 48, textAlign: 'center', color: '#575550' }}>
               No matching FAQ entries found for "{query}".
             </div>
           ) : (
@@ -221,7 +221,7 @@ export const FaqPage: React.FC = () => {
                   id={q.id}
                   style={{
                     borderBottom:
-                      idx < filteredQuestions.length - 1 ? '1px solid #ECE8F0' : 'none',
+                      idx < filteredQuestions.length - 1 ? '1px solid #ECEAE4' : 'none',
                   }}
                 >
                   <button
@@ -240,7 +240,7 @@ export const FaqPage: React.FC = () => {
                       textAlign: 'left',
                       fontSize: 17,
                       fontWeight: 700,
-                      color: '#281A39',
+                      color: '#141413',
                       cursor: 'pointer',
                     }}
                   >
@@ -261,7 +261,7 @@ export const FaqPage: React.FC = () => {
                         padding: '4px 26px 24px',
                         fontSize: 15.5,
                         lineHeight: 1.7,
-                        color: '#463A55',
+                        color: '#3A3935',
                       }}
                     >
                       {q.blocks.map((block, bIdx) => {
@@ -303,8 +303,8 @@ export const FaqPage: React.FC = () => {
                                 onClick={() => setEnlargeImage(block.src)}
                                 style={{
                                   maxWidth: '100%',
-                                  borderRadius: 10,
-                                  border: '1px solid #ECE8F0',
+                                  borderRadius: 4,
+                                  border: '1px solid #ECEAE4',
                                   cursor: 'zoom-in',
                                 }}
                               />
@@ -330,8 +330,8 @@ export const FaqPage: React.FC = () => {
                                   onClick={() => setEnlargeImage(im)}
                                   style={{
                                     width: '100%',
-                                    borderRadius: 10,
-                                    border: '1px solid #ECE8F0',
+                                    borderRadius: 4,
+                                    border: '1px solid #ECEAE4',
                                     cursor: 'zoom-in',
                                   }}
                                 />
@@ -351,8 +351,8 @@ export const FaqPage: React.FC = () => {
                             alignItems: 'center',
                             gap: 6,
                             fontSize: 13,
-                            color: '#5C5168',
-                            background: '#F3EFF8',
+                            color: '#575550',
+                            background: '#ECEAE4',
                             border: 'none',
                             borderRadius: 8,
                             padding: '6px 12px',

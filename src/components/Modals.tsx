@@ -46,7 +46,7 @@ export const GlobalModals: React.FC = () => {
                 background: 'transparent',
                 border: 'none',
                 cursor: 'pointer',
-                color: '#281A39',
+                color: '#141413',
               }}
             >
               <X size={22} />
@@ -57,10 +57,10 @@ export const GlobalModals: React.FC = () => {
                 alt="Cryptiva Bits"
                 style={{ width: 52, height: 52, borderRadius: 8, margin: '0 auto 12px' }}
               />
-              <h2 style={{ margin: '0 0 6px', fontSize: 26, color: '#281A39' }}>
+              <h2 style={{ margin: '0 0 6px', fontSize: 26, color: '#141413' }}>
                 {t('Log In', '會員登入')}
               </h2>
-              <p style={{ margin: 0, fontSize: 14, color: '#5C5168' }}>
+              <p style={{ margin: 0, fontSize: 14, color: '#575550' }}>
                 {t(
                   'Access your Cryptiva Bits Backend Panel, Credits & Orders',
                   '登入您的 Cryptiva Bits 後台控制面板、AI 點數與訂單紀錄'
@@ -93,7 +93,7 @@ export const GlobalModals: React.FC = () => {
                     height: 42,
                     padding: '0 12px',
                     borderRadius: 8,
-                    border: '1px solid #C3BFC7',
+                    border: '1px solid #C6C2B8',
                     fontSize: 15,
                   }}
                 />
@@ -113,7 +113,7 @@ export const GlobalModals: React.FC = () => {
                     height: 42,
                     padding: '0 12px',
                     borderRadius: 8,
-                    border: '1px solid #C3BFC7',
+                    border: '1px solid #C6C2B8',
                     fontSize: 15,
                   }}
                 />
@@ -163,7 +163,7 @@ export const GlobalModals: React.FC = () => {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))',
               }}
             >
               <div style={{ background: '#000', display: 'flex', alignItems: 'center' }}>
@@ -177,13 +177,13 @@ export const GlobalModals: React.FC = () => {
                 />
               </div>
               <div style={{ padding: '28px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-                <div style={{ fontSize: 12, color: '#BDE9FB', fontWeight: 700, letterSpacing: '0.06em' }}>
+                <div style={{ fontSize: 12, color: '#D9481E', fontWeight: 700, letterSpacing: '0.06em' }}>
                   CRYPTIVA BITS SHOWCASE · {activeVideo.durationStr}
                 </div>
                 <h2 style={{ margin: 0, fontSize: 24, fontWeight: 700, color: '#FFFFFF' }}>
                   {activeVideo.title}
                 </h2>
-                <p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: '#E2DFE6', whiteSpace: 'pre-line' }}>
+                <p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: '#D8D5CD', whiteSpace: 'pre-line' }}>
                   {activeVideo.description}
                 </p>
               </div>
@@ -223,7 +223,7 @@ export const GlobalModals: React.FC = () => {
                 background: 'transparent',
                 border: 'none',
                 cursor: 'pointer',
-                color: '#281A39',
+                color: '#141413',
               }}
             >
               <X size={20} />
@@ -231,11 +231,11 @@ export const GlobalModals: React.FC = () => {
 
             {notifySubmitted ? (
               <div style={{ textAlign: 'center', padding: '12px 0' }}>
-                <CheckCircle2 size={44} color="#281A39" style={{ margin: '0 auto 12px' }} />
+                <CheckCircle2 size={44} color="#141413" style={{ margin: '0 auto 12px' }} />
                 <h3 style={{ margin: '0 0 8px', fontSize: 22 }}>
                   {t("You're on the list!", '已成功加入通知名單！')}
                 </h3>
-                <p style={{ margin: 0, fontSize: 15, color: '#5C5168' }}>
+                <p style={{ margin: 0, fontSize: 15, color: '#575550' }}>
                   {t(
                     `We will email ${notifyEmail} as soon as ${notifyProduct.title} (${notifyProduct.variant}) is back in stock.`,
                     `一旦 ${notifyProduct.title} (${notifyProduct.variant}) 補貨上架，我們將立即發送電郵至 ${notifyEmail} 通知您。`
@@ -244,10 +244,10 @@ export const GlobalModals: React.FC = () => {
               </div>
             ) : (
               <>
-                <h2 style={{ margin: '0 0 10px', fontSize: 24, fontWeight: 700, color: '#281A39' }}>
+                <h2 style={{ margin: '0 0 10px', fontSize: 24, fontWeight: 700, color: '#141413' }}>
                   {t('Notify when available', '貨到通知')}
                 </h2>
-                <p style={{ margin: '0 0 20px', fontSize: 15, color: '#5C5168', lineHeight: 1.5 }}>
+                <p style={{ margin: '0 0 20px', fontSize: 15, color: '#575550', lineHeight: 1.5 }}>
                   {t(
                     'Enter your email address and you’ll be notified when this product is back in stock.',
                     '請輸入您的電子郵件，產品補貨後我們將第一時間通知您。'
@@ -255,7 +255,7 @@ export const GlobalModals: React.FC = () => {
                 </p>
                 <div
                   style={{
-                    background: '#F6F6F6',
+                    background: '#F4F3EF',
                     borderRadius: 8,
                     padding: '10px 14px',
                     fontSize: 13,
@@ -283,7 +283,7 @@ export const GlobalModals: React.FC = () => {
                       height: 44,
                       padding: '0 14px',
                       borderRadius: 8,
-                      border: '1px solid #C3BFC7',
+                      border: '1px solid #C6C2B8',
                       fontSize: 15,
                     }}
                   />
@@ -317,7 +317,7 @@ export const GlobalModals: React.FC = () => {
                 borderRadius: '50%',
                 border: 'none',
                 background: '#FFFFFF',
-                color: '#281A39',
+                color: '#141413',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -333,7 +333,7 @@ export const GlobalModals: React.FC = () => {
               style={{
                 maxWidth: '90vw',
                 maxHeight: '88vh',
-                borderRadius: 12,
+                borderRadius: 4,
                 background: '#FFFFFF',
                 objectFit: 'contain',
               }}

@@ -16,3 +16,4 @@ export const TermsPage: React.FC = () => <PolicyDocWrapper docKey="terms" />;
 export const PrivacyPage: React.FC = () => <PolicyDocWrapper docKey="privacy" />;
 export const ShippingPage: React.FC = () => <PolicyDocWrapper docKey="shipping" />;
 export const ReturnPolicyPage: React.FC = () => <PolicyDocWrapper docKey="returnPolicy" />;
+export const AiPlanPolicyPage: React.FC = () => <PolicyDocWrapper docKey="aiPlanPolicy" />;

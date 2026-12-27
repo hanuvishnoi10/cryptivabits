@@ -21,7 +21,7 @@ function renderInlineMarkdown(text: string): React.ReactNode {
         <Link
           key={`lnk-${k++}`}
           to={href}
-          style={{ color: '#281A39', textDecoration: 'underline', fontWeight: 600 }}
+          style={{ color: '#141413', textDecoration: 'underline', fontWeight: 600 }}
         >
           {label}
         </Link>,
@@ -33,7 +33,7 @@ function renderInlineMarkdown(text: string): React.ReactNode {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: '#281A39', textDecoration: 'underline', fontWeight: 600 }}
+          style={{ color: '#141413', textDecoration: 'underline', fontWeight: 600 }}
         >
           {label}
         </a>,
@@ -102,7 +102,7 @@ export const RichDocRenderer: React.FC<{ blocks: DocBlock[] }> = ({ blocks }) =>
         }
         if (kind === 'h3') {
           return (
-            <h3 key={idx} style={{ fontSize: 16, fontWeight: 600, color: '#5C5168', margin: '8px 0 16px' }}>
+            <h3 key={idx} style={{ fontSize: 16, fontWeight: 600, color: '#575550', margin: '8px 0 16px' }}>
               {renderInlineMarkdown(text)}
             </h3>
           );
@@ -114,8 +114,8 @@ export const RichDocRenderer: React.FC<{ blocks: DocBlock[] }> = ({ blocks }) =>
               style={{
                 margin: '14px 0',
                 padding: '12px 18px',
-                background: '#F6F4F9',
-                borderLeft: '4px solid #281A39',
+                background: '#F4F3EF',
+                borderLeft: '4px solid #141413',
                 borderRadius: '0 8px 8px 0',
               }}
             >

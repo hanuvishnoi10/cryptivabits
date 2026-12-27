@@ -1,96 +1,175 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 
 interface Plan {
   id: string;
   name: string;
   zhName: string;
-  price: number;
+  filName: string;
+  priceUsd: number;
   featured?: boolean;
   badge?: string;
+  zhBadge?: string;
+  filBadge?: string;
   subtitle: string;
-  features: string[];
-  note: string;
+  zhSubtitle: string;
+  filSubtitle: string;
+  features: Array<{ en: string; zh: string; fil: string }>;
+  note: { en: string; zh: string; fil: string };
 }
 
 const PLANS: Plan[] = [
   {
-    id: 'plan-30d',
-    name: '30-Day AI Plan',
-    zhName: '30 天 AI 方案',
-    price: 20,
+    id: 'plan-365d',
+    name: '365-Day AI Plan',
+    zhName: '365 天 AI 方案',
+    filName: '365-Araw na Planong AI',
+    priceUsd: 20,
     featured: true,
     badge: 'Most Popular',
-    subtitle: '500 AI Credits valid for 30 days',
+    zhBadge: '最受歡迎',
+    filBadge: 'Pinakasikat',
+    subtitle: '2,000 AI Credits valid for 365 days',
+    zhSubtitle: '包含 2,000 AI 點數，效期 365 天',
+    filSubtitle: '2,000 AI Credits na valid sa loob ng 365 araw',
     features: [
-      '500 AI Credits included for 30 days',
-      'Access to all platform AI models + Free model',
-      'Ideal for heavy continuous daily study & homework',
-      'Instant activation via Device ID in Backend Panel',
+      {
+        en: '2,000 AI Credits included for 365 days',
+        zh: '包含 2,000 AI 點數（365 天內有效）',
+        fil: 'May kasamang 2,000 AI Credits para sa 365 araw',
+      },
+      {
+        en: 'Access to all platform AI models + Free model',
+        zh: '可使用全平台 AI 模型與免費基礎模型',
+        fil: 'Access sa lahat ng AI model sa platform + Libreng model',
+      },
+      {
+        en: 'Text query ≈ 1–1 credits · Image query ≈ 1–2 credits',
+        zh: '文字提問 ≈ 1–1 點 · 圖片提問 ≈ 1–2 點',
+        fil: 'Text query ≈ 1–1 credits · Image query ≈ 1–2 credits',
+      },
+      {
+        en: 'Instant activation via Device ID in Backend Panel',
+        zh: '於後台控制面板輸入裝置 ID 即可啟用',
+        fil: 'Agarang activation gamit ang Device ID sa Backend Panel',
+      },
     ],
-    note: 'Includes GPT6.2 Astra, Gemini 4 Neon, Claude Fable 5.2 & more',
-  },
-  {
-    id: 'plan-100c',
-    name: '100 AI Credits',
-    zhName: '100 AI 點數',
-    price: 5,
-    subtitle: 'Valid for 365 days · Top-up pack',
-    features: [
-      '100 AI Credits valid for 365 days',
-      'Access to all platform AI models',
-      'Ideal for occasional queries or topping up a 30-Day Plan',
-      'Never expires within 1 full year of purchase',
-    ],
-    note: 'Text query ≈ 1–3 credits · Image query ≈ 1–8 credits',
+    note: {
+      en: 'Includes GPT6.2 Astra, Gemini 4 Neon, Claude Fable 5.2 & more',
+      zh: '支援 GPT6.2 Astra、Gemini 4 Neon、Claude Fable 5.2 等模型',
+      fil: 'Kasama ang GPT6.2 Astra, Gemini 4 Neon, Claude Fable 5.2 at iba pa',
+    },
   },
   {
     id: 'plan-500c',
     name: '500 AI Credits',
     zhName: '500 AI 點數',
-    price: 25,
-    subtitle: 'Valid for 365 days · Flex pack',
+    filName: '500 AI Credits',
+    priceUsd: 5,
+    subtitle: 'Valid for 365 days · Top-up pack',
+    zhSubtitle: '365 天有效 · 點數補充包',
+    filSubtitle: 'Valid nang 365 araw · Top-up pack',
     features: [
-      '500 AI Credits valid for 365 days',
-      'Access to all platform AI models',
-      'Flexible long-term credit balance for an entire academic year',
-      'Stacks cleanly with existing plan balances',
+      {
+        en: '500 AI Credits valid for 365 days',
+        zh: '500 AI 點數，365 天內有效',
+        fil: '500 AI Credits na valid nang 365 araw',
+      },
+      {
+        en: 'Access to all platform AI models',
+        zh: '可使用平台所有 AI 模型',
+        fil: 'Access sa lahat ng AI model sa platform',
+      },
+      {
+        en: 'Ideal for occasional queries or topping up a 365-Day Plan',
+        zh: '適合日常查詢或為 365 天方案補充點數',
+        fil: 'Tamang-tama sa paminsan-minsang tanong o pang-top-up sa 365-Araw na Plano',
+      },
+      {
+        en: 'Never expires within 1 full year of purchase',
+        zh: '購買日起一整年內不會過期',
+        fil: 'Hindi nag-e-expire sa loob ng 1 buong taon mula pagbili',
+      },
     ],
-    note: 'Or bring your own API key at zero platform credit cost',
+    note: {
+      en: 'Text query ≈ 1–1 credits · Image query ≈ 1–2 credits',
+      zh: '文字提問 ≈ 1–1 點 · 圖片提問 ≈ 1–2 點',
+      fil: 'Text query ≈ 1–1 credits · Image query ≈ 1–2 credits',
+    },
+  },
+  {
+    id: 'plan-2200c',
+    name: '2,200 AI Credits',
+    zhName: '2,200 AI 點數',
+    filName: '2,200 AI Credits',
+    priceUsd: 25,
+    subtitle: 'Valid for 365 days · Flex pack',
+    zhSubtitle: '365 天有效 · 長效超值包',
+    filSubtitle: 'Valid nang 365 araw · Flex pack',
+    features: [
+      {
+        en: '2,200 AI Credits valid for 365 days',
+        zh: '2,200 AI 點數，365 天內有效',
+        fil: '2,200 AI Credits na valid nang 365 araw',
+      },
+      {
+        en: 'Access to all platform AI models',
+        zh: '可使用平台所有 AI 模型',
+        fil: 'Access sa lahat ng AI model sa platform',
+      },
+      {
+        en: 'Text query ≈ 1–1 credits · Image query ≈ 1–2 credits',
+        zh: '文字提問 ≈ 1–1 點 · 圖片提問 ≈ 1–2 點',
+        fil: 'Text query ≈ 1–1 credits · Image query ≈ 1–2 credits',
+      },
+      {
+        en: 'Flexible long-term credit balance that stacks cleanly',
+        zh: '可與現有方案點數疊加，全年無憂使用',
+        fil: 'Flexible na pangmatagalang balanse na pwedeng i-stack',
+      },
+    ],
+    note: {
+      en: 'Or bring your own API key at zero platform credit cost',
+      zh: '亦可使用您自己的 API 金鑰',
+      fil: 'O gamitin ang sarili mong API key nang walang bayad sa platform credit',
+    },
   },
 ];
 
 export const PricingPlansPage: React.FC = () => {
   const { addItem } = useCart();
+  const { currency, formatPrice } = useCurrency();
   const { t } = useLanguage();
   const navigate = useNavigate();
 
   const handleSelectPlan = (plan: Plan) => {
     addItem({
-      id: plan.id,
-      name: plan.name,
-      variant: plan.subtitle,
-      price: plan.price,
+      id: 'cryptiva-bits-plus',
+      name: 'Cryptiva Bits+',
+      variant: 'WiFi (Built-in Battery)',
+      price: 60,
       quantity: 1,
-      image: '/media/brand/logo-nav.png',
+      image: '/media/img/74a8a2_f913466bf7bf4710b94ab049e1f027f2~mv2.jpg',
     });
-    navigate('/cart-page');
+    navigate(`/product-page/ai-calculator-with-camera?addedPlan=${encodeURIComponent(plan.name)}`);
   };
 
   return (
     <div className="cb-subpage">
       <div className="cb-subpage-inner" style={{ maxWidth: 1060 }}>
-        <div style={{ textAlign: 'center', marginBottom: 44 }}>
-          <h1 style={{ fontSize: 'clamp(32px, 4.5vw, 48px)', fontWeight: 700, margin: '0 0 12px' }}>
-            {t('Choose your plan', '選擇適合您的 AI 方案')}
+        <div style={{ textAlign: 'center', marginBottom: 40 }}>
+          <h1 style={{ fontSize: 'clamp(30px, 4.5vw, 48px)', fontWeight: 700, margin: '0 0 12px' }}>
+            {t('Choose your plan', '選擇適合您的 AI 方案', 'Piliin ang iyong plano')}
           </h1>
-          <p style={{ fontSize: 17, color: '#5C5168', margin: 0 }}>
+          <p style={{ fontSize: 16.5, color: '#575550', margin: 0 }}>
             {t(
               'Flexible AI access for Cryptiva Bits & Cryptiva Bits+ devices.',
               '專為 Cryptiva Bits 與 Cryptiva Bits+ 打造的彈性 AI 點數方案。',
+              'Madaling gamitin na AI plan para sa mga device na Cryptiva Bits at Cryptiva Bits+.',
             )}
           </p>
         </div>
@@ -98,10 +177,9 @@ export const PricingPlansPage: React.FC = () => {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(270px, 100%), 1fr))',
             gap: 24,
             alignItems: 'stretch',
-            marginBottom: 40,
           }}
         >
           {PLANS.map((plan) => {
@@ -110,14 +188,14 @@ export const PricingPlansPage: React.FC = () => {
               <div
                 key={plan.id}
                 style={{
-                  background: dark ? '#281A39' : '#FFFFFF',
-                  color: dark ? '#FFFFFF' : '#281A39',
-                  borderRadius: 18,
-                  padding: '34px 28px',
+                  background: dark ? '#141413' : '#FFFFFF',
+                  color: dark ? '#FFFFFF' : '#141413',
+                  borderRadius: 4,
+                  padding: '32px 26px',
                   boxShadow: dark
-                    ? '0 18px 42px rgba(40, 26, 57, 0.25)'
-                    : '0 6px 24px rgba(40, 26, 57, 0.07)',
-                  border: dark ? '2px solid #281A39' : '1px solid #E2DFE6',
+                    ? '0 18px 42px rgba(20, 20, 19, 0.25)'
+                    : '0 6px 24px rgba(20, 20, 19, 0.07)',
+                  border: dark ? '2px solid #141413' : '1px solid #D8D5CD',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -128,8 +206,8 @@ export const PricingPlansPage: React.FC = () => {
                     <span
                       style={{
                         display: 'inline-block',
-                        background: '#BDE9FB',
-                        color: '#281A39',
+                        background: '#D9481E',
+                        color: '#141413',
                         fontSize: 12,
                         fontWeight: 700,
                         padding: '4px 12px',
@@ -137,18 +215,20 @@ export const PricingPlansPage: React.FC = () => {
                         marginBottom: 12,
                       }}
                     >
-                      {plan.badge}
+                      {t(plan.badge, plan.zhBadge || plan.badge, plan.filBadge || plan.badge)}
                     </span>
                   )}
-                  <h2 style={{ fontSize: 26, fontWeight: 700, margin: '0 0 8px' }}>
-                    {t(plan.name, plan.zhName)}
+                  <h2 style={{ fontSize: 25, fontWeight: 700, margin: '0 0 8px' }}>
+                    {t(plan.name, plan.zhName, plan.filName)}
                   </h2>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 8 }}>
-                    <span style={{ fontSize: 44, fontWeight: 700 }}>${plan.price}</span>
-                    <span style={{ fontSize: 15, opacity: 0.78 }}>USD</span>
+                    <span style={{ fontSize: 42, fontWeight: 700 }}>
+                      {formatPrice(plan.priceUsd, { compactWhole: true })}
+                    </span>
+                    <span style={{ fontSize: 14, opacity: 0.78 }}>{currency}</span>
                   </div>
                   <p style={{ fontSize: 14.5, opacity: 0.86, margin: '0 0 22px' }}>
-                    {plan.subtitle}
+                    {t(plan.subtitle, plan.zhSubtitle, plan.filSubtitle)}
                   </p>
 
                   <ul
@@ -163,16 +243,16 @@ export const PricingPlansPage: React.FC = () => {
                     }}
                   >
                     {plan.features.map((feat) => (
-                      <li key={feat} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                      <li key={feat.en} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                         <Check
                           size={18}
                           style={{
                             flexShrink: 0,
                             marginTop: 2,
-                            color: dark ? '#BDE9FB' : '#281A39',
+                            color: dark ? '#D9481E' : '#141413',
                           }}
                         />
-                        <span>{feat}</span>
+                        <span>{t(feat.en, feat.zh, feat.fil)}</span>
                       </li>
                     ))}
                   </ul>
@@ -185,51 +265,26 @@ export const PricingPlansPage: React.FC = () => {
                     style={{
                       width: '100%',
                       padding: '13px 20px',
-                      borderRadius: 10,
+                      minHeight: 46,
+                      borderRadius: 4,
                       border: 'none',
-                      background: dark ? '#BDE9FB' : '#281A39',
-                      color: dark ? '#281A39' : '#FFFFFF',
+                      background: dark ? '#D9481E' : '#141413',
+                      color: dark ? '#141413' : '#FFFFFF',
                       fontWeight: 700,
                       fontSize: 16,
                       cursor: 'pointer',
                       marginBottom: 12,
                     }}
                   >
-                    {t('Buy Now', '立即購買')}
+                    {t('Buy Now', '立即購買', 'Bumili Ngayon')}
                   </button>
-                  <div style={{ fontSize: 12.5, opacity: 0.75, textAlign: 'center' }}>
-                    {plan.note}
+                  <div style={{ fontSize: 12.5, opacity: 0.78, textAlign: 'center' }}>
+                    {t(plan.note.en, plan.note.zh, plan.note.fil)}
                   </div>
                 </div>
               </div>
             );
           })}
-        </div>
-
-        <div
-          style={{
-            background: '#FFFFFF',
-            borderRadius: 16,
-            padding: '28px 32px',
-            boxShadow: '0 4px 16px rgba(40, 26, 57, 0.05)',
-            textAlign: 'center',
-          }}
-        >
-          <img
-            src="/media/img/74a8a2_8dfc25d2855640d99cec180a3309164b~mv2.png"
-            alt="Cryptiva Bits AI Pricing Options Overview"
-            style={{ width: 'min(760px, 100%)', margin: '0 auto 18px', borderRadius: 12 }}
-          />
-          <p style={{ margin: '0 0 8px', fontWeight: 600, color: '#281A39' }}>
-            All prices are displayed and charged in USD.
-          </p>
-          <p style={{ margin: 0, fontSize: 14.5, color: '#5C5168' }}>
-            All credits are non-transferable, non-refundable, non-withdrawable, and cannot be exchanged for cash. Have questions? Check our{' '}
-            <Link to="/faq" style={{ textDecoration: 'underline', fontWeight: 600, color: '#281A39' }}>
-              AI FAQ
-            </Link>
-            .
-          </p>
         </div>
       </div>
     </div>

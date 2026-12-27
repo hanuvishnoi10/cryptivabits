@@ -18,7 +18,7 @@ export const VOD_ITEMS: VodItem[] = [
     description:
       'Meet the all-new Cryptiva Bits+! Enjoy a clearer reading experience with 3 lines of AI responses displayed at once, and faster photo capture with the upgraded built-in 4K camera. The familiar Auto Scroll and Hold Scroll features are still available for smooth and effortless navigation through AI responses.',
     durationStr: '00:36',
-    thumbSrc: '/media/img/74a8a2_9e6d328ceea84edfa844fa279cc55943~mv2.png',
+    thumbSrc: '/media/img/74a8a2_9e6d328ceea84edfa844fa279cc55943~mv2.webp',
     videoSrc: '/media/video/hero_bg.mp4',
   },
   {
@@ -29,7 +29,7 @@ export const VOD_ITEMS: VodItem[] = [
     description:
       'Explore the Chatroom feature on the all-new Cryptiva Bits+! Send and receive text messages and photos in real time between your calculator and the web-based Chatroom. Enjoy a clearer reading experience with the upgraded display and smoother navigation through messages.',
     durationStr: '00:45',
-    thumbSrc: '/media/img/74a8a2_9696ac09333546deb7a3331a5dfbd9ae~mv2.png',
+    thumbSrc: '/media/img/74a8a2_9696ac09333546deb7a3331a5dfbd9ae~mv2.webp',
     videoSrc: '/media/video/slide5_enter_ai.mp4',
   },
   {
@@ -40,7 +40,7 @@ export const VOD_ITEMS: VodItem[] = [
     description:
       '*The UI & AI Models shown in this video may differ slightly from the latest version due to updates. Please refer to the actual current interface on your device/backend panel.',
     durationStr: '00:46',
-    thumbSrc: '/media/img/74a8a2_33362f6c45b149328ae7a41d89d08ced~mv2.png',
+    thumbSrc: '/media/img/74a8a2_33362f6c45b149328ae7a41d89d08ced~mv2.webp',
     videoSrc: '/media/video/slide5_switch_mode.mp4',
   },
   {
@@ -51,7 +51,7 @@ export const VOD_ITEMS: VodItem[] = [
     description:
       '*The UI & AI Models shown in this video may differ slightly from the latest version due to updates. Please refer to the actual current interface on your device/backend panel.',
     durationStr: '01:21',
-    thumbSrc: '/media/img/74a8a2_38d7327e5d66467db1aa6cded6e96e03~mv2.png',
+    thumbSrc: '/media/img/74a8a2_38d7327e5d66467db1aa6cded6e96e03~mv2.webp',
     videoSrc: '/media/video/slide5_exit_ai.mp4',
   },
   {
@@ -62,7 +62,7 @@ export const VOD_ITEMS: VodItem[] = [
     description:
       '*The UI & AI Models shown in this video may differ slightly from the latest version due to updates. Please refer to the actual current interface on your device/backend panel.',
     durationStr: '01:08',
-    thumbSrc: '/media/img/74a8a2_fe58f24813bc473fba05f186401002d4~mv2.png',
+    thumbSrc: '/media/img/74a8a2_fe58f24813bc473fba05f186401002d4~mv2.webp',
     videoSrc: '/media/video/hero_bg.mp4',
   },
   {
@@ -73,7 +73,7 @@ export const VOD_ITEMS: VodItem[] = [
     description:
       'You can now use the live preview & image preview to see the captured range before and after you take the photos.',
     durationStr: '00:23',
-    thumbSrc: '/media/img/74a8a2_2f844110b61a430da5218978b3666ee4~mv2.png',
+    thumbSrc: '/media/img/74a8a2_2f844110b61a430da5218978b3666ee4~mv2.webp',
     videoSrc: '/media/video/slide5_enter_ai.mp4',
   },
   {
@@ -84,7 +84,7 @@ export const VOD_ITEMS: VodItem[] = [
     description:
       'Chatroom lets your calculator chat with others directly by text or image. Up to 10 people can join the same Chatroom.\n\n*The UI shown in this video may differ slightly from the latest version due to updates. Please refer to the actual current interface on your device/backend panel.',
     durationStr: '00:35',
-    thumbSrc: '/media/img/74a8a2_44093d34759241fab125ac1e1a2ddca3~mv2.png',
+    thumbSrc: '/media/img/74a8a2_44093d34759241fab125ac1e1a2ddca3~mv2.webp',
     videoSrc: '/media/video/slide5_switch_mode.mp4',
   },
   {
@@ -95,7 +95,7 @@ export const VOD_ITEMS: VodItem[] = [
     description:
       'You can customize your AI settings on both the backend panel and device. Choose your preferred model, reasoning level, custom AI prompt, or custom AI model using your own API key. You can also use upload PDF file to AI, AI memory, and online search features.',
     durationStr: '00:57',
-    thumbSrc: '/media/img/74a8a2_c0433b437b554c56aeb22c08efe24b15~mv2.png',
+    thumbSrc: '/media/img/74a8a2_c0433b437b554c56aeb22c08efe24b15~mv2.webp',
     videoSrc: '/media/video/hero_bg.mp4',
   },
   {
@@ -105,7 +105,7 @@ export const VOD_ITEMS: VodItem[] = [
     zhTitle: 'T9 鍵盤與字詞預測',
     description: 'Typing just got easier on Cryptiva Bits ⌨️\nT9 input + word prediction \nFaster, smoother typing',
     durationStr: '00:17',
-    thumbSrc: '/media/brand/vod-9-t9-thumb.png',
+    thumbSrc: '/media/brand/vod-9-t9-thumb.webp',
     videoSrc: '/media/video/slide5_enter_ai.mp4',
   },
   {
@@ -116,7 +116,7 @@ export const VOD_ITEMS: VodItem[] = [
     description:
       'LaTeX Display (Beta) allows formulas to be rendered in LaTeX format across AI Chat, Chatroom, and Online Files. You can choose between Unicode display and LaTeX display depending on your preference.\n\n*The UI shown in this video may differ slightly from the latest version due to updates. Please refer to the actual current interface on your device/backend panel.',
     durationStr: '00:27',
-    thumbSrc: '/media/img/74a8a2_9d1d4591cf3d4d6cad9a4e1cccb90a14~mv2.png',
+    thumbSrc: '/media/img/74a8a2_9d1d4591cf3d4d6cad9a4e1cccb90a14~mv2.webp',
     videoSrc: '/media/video/slide5_switch_mode.mp4',
   },
   {
@@ -137,7 +137,7 @@ export const VOD_ITEMS: VodItem[] = [
     description:
       '*The UI & AI Models shown in this video may differ slightly from the latest version due to updates. Please refer to the actual current interface on your device/backend panel.',
     durationStr: '00:22',
-    thumbSrc: '/media/img/74a8a2_89922aa13d2c4025a0f047fa24c44102~mv2.png',
+    thumbSrc: '/media/img/74a8a2_89922aa13d2c4025a0f047fa24c44102~mv2.webp',
     videoSrc: '/media/video/hero_bg.mp4',
   },
   {
@@ -148,7 +148,7 @@ export const VOD_ITEMS: VodItem[] = [
     description:
       'Most brands tell you they’re “Powered by ChatGPT.”\nBut they rarely tell you which model you’re actually using.\n\nDifferent AI models are designed for different tasks. Some reason better, some respond faster, and some cost less.\n\nAt Cryptiva Bits, we believe you should always know which AI model you’re using. That’s why you can choose from the latest official AI models, adjust the reasoning level, or even connect your own API.',
     durationStr: '00:51',
-    thumbSrc: '/media/img/74a8a2_935b827e94c846bfb6ceca5985d7c74f~mv2.png',
+    thumbSrc: '/media/img/74a8a2_935b827e94c846bfb6ceca5985d7c74f~mv2.webp',
     videoSrc: '/media/video/slide5_enter_ai.mp4',
   },
 ];

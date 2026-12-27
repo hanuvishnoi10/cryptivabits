@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 
 export interface CartItem {
   id: string;
@@ -17,6 +17,8 @@ interface CartContextValue {
   updateQty: (id: string, variant: string, qty: number) => void;
   removeItem: (id: string, variant: string) => void;
   clearCart: () => void;
+  lastAdded: CartItem | null;
+  dismissToast: () => void;
 }
 
 const CartContext = createContext<CartContextValue | undefined>(undefined);
@@ -30,6 +32,21 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return [];
     }
   });
+
+  const [lastAdded, setLastAdded] = useState<CartItem | null>(null);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const dismissToast = () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = null;
+    setLastAdded(null);
+  };
 
   const persist = (next: CartItem[]) => {
     setItems(next);
@@ -49,6 +66,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } else {
       persist([...items, incoming]);
     }
+    setLastAdded(incoming);
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
+      setLastAdded(null);
+      timerRef.current = null;
+    }, 5000);
   };
 
   const updateQty = (id: string, variant: string, qty: number) => {
@@ -69,7 +92,9 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const subtotal = items.reduce((acc, i) => acc + i.price * i.quantity, 0);
 
   return (
-    <CartContext.Provider value={{ items, totalCount, subtotal, addItem, updateQty, removeItem, clearCart }}>
+    <CartContext.Provider
+      value={{ items, totalCount, subtotal, addItem, updateQty, removeItem, clearCart, lastAdded, dismissToast }}
+    >
       {children}
     </CartContext.Provider>
   );

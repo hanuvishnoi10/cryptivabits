@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ChevronDown, ChevronLeft, ChevronRight, Maximize2, Star } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Maximize2, ShoppingBag, Star } from 'lucide-react';
+import { useCart } from '../context/CartContext';
+import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useModals } from '../context/ModalContext';
 
@@ -10,52 +12,81 @@ const GALLERY_IMAGES = [
     alt: 'Cryptiva Bits+ Scientific Calculator with 4K Camera',
   },
   {
-    src: '/media/brand/plus-2-ai-features.png',
+    src: '/media/brand/plus-2-ai-features.webp',
     alt: 'Cryptiva Bits+ AI Features',
   },
   {
-    src: '/media/brand/plus-3-camera.png',
+    src: '/media/brand/plus-3-camera.webp',
     alt: 'Cryptiva Bits+ 4K Camera',
   },
   {
-    src: '/media/brand/plus-4-other-features.png',
+    src: '/media/brand/plus-4-other-features.webp',
     alt: 'Cryptiva Bits+ Other Features',
   },
   {
-    src: '/media/brand/plus-5-tech-specs.png',
+    src: '/media/brand/plus-5-tech-specs.webp',
     alt: 'Cryptiva Bits+ Tech Specs',
   },
   {
-    src: '/media/img/74a8a2_8dfc25d2855640d99cec180a3309164b~mv2.png',
-    alt: 'Cryptiva Bits+ AI Pricing Options',
+    src: '/media/brand/plus-7-comparison.webp',
+    alt: 'Cryptiva Bits vs. Cryptiva Bits+',
   },
   {
-    src: '/media/brand/plus-7-comparison.png',
-    alt: 'Cryptiva Bits vs. Cryptiva Bits+',
+    src: '/media/brand/legacy-1.jpg',
+    alt: 'Cryptiva Bits (Legacy Product)',
   },
 ];
 
 interface Variant {
   id: string;
+  productName: string;
   label: string;
   zhLabel: string;
+  filLabel: string;
   price: number;
+  image: string;
+  galleryIndex: number;
 }
 
 const VARIANTS: Variant[] = [
   {
     id: 'wifi',
-    label: 'WiFi (Built-in Battery)',
-    zhLabel: 'WiFi 版 (內建電池)',
-    price: 249.99,
+    productName: 'Cryptiva Bits+',
+    label: 'Cryptiva Bits+ (Standard Scientific Calculator)',
+    zhLabel: 'Cryptiva Bits+（標準科學計算機）',
+    filLabel: 'Cryptiva Bits+ (Standard na Scientific Calculator)',
+    price: 60,
+    image: '/media/img/74a8a2_f913466bf7bf4710b94ab049e1f027f2~mv2.jpg',
+    galleryIndex: 0,
   },
   {
-    id: 'wifi-4g',
-    label: 'WiFi+4G (IoT SIM Card Required)',
-    zhLabel: 'WiFi+4G 版 (需自備物聯網 SIM 卡)',
-    price: 319.99,
+    id: 'legacy',
+    productName: 'Cryptiva Bits (Legacy Product)',
+    label: 'Cryptiva Bits (Legacy Product)',
+    zhLabel: 'Cryptiva Bits (初代經典版)',
+    filLabel: 'Cryptiva Bits (Legacy Model)',
+    price: 100,
+    image: '/media/brand/legacy-1.jpg',
+    galleryIndex: 6,
   },
 ];
+
+const VARIANT_FEATURES: Record<string, string[]> = {
+  wifi: [
+    'Real calculator hardware supporting full scientific functions',
+    'AI Assistant (GPT6.2 Astra, Gemini 4 Neon, Claude Fable 5.2 & more)',
+    'Online Search, Custom Prompts, Upload PDF files to AI & Custom AI API integration',
+    'Web-to-Calculator Chatroom & Cloud File Viewer with LaTeX equation support',
+  ],
+  legacy: [
+    'Real calculator hardware supporting full scientific functions',
+    'AI Assistant built-in (GPT6.2 Astra, Gemini 4 Neon, Claude Fable 5.2 & more)',
+    '4K Autofocus Rear Camera + Live Camera Preview & Image Preview',
+    'Dual-band Wi-Fi 6 (2.4 / 5 GHz) & Optional 4G LTE CAT-1',
+    'Online Search, Custom Prompts, Upload PDF files to AI & Custom AI API integration',
+    'Web-to-Calculator Chatroom & Cloud File Viewer with LaTeX equation support',
+  ],
+};
 
 interface Review {
   id: string;
@@ -103,10 +134,10 @@ const REVIEWS: Review[] = [
     rating: 5,
     verified: true,
     title: 'Perfect',
-    body: 'Super responsive team on Discord when I have questions or requests. The product itself exceeded my expectations. It works amazingly. Keep up the great work!',
+    body: 'Super responsive team on WhatsApp when I have questions or requests. The product itself exceeded my expectations. It works amazingly. Keep up the great work!',
     reply: {
       date: 'Feb 02, 2026',
-      body: 'Thanks so much for your wonderful feedback! We’re always here on Discord to assist you, and we’re really glad you’re happy with how the product works. Thank you for the support!',
+      body: 'Thanks so much for your wonderful feedback! We’re always here on WhatsApp to assist you, and we’re really glad you’re happy with how the product works. Thank you for the support!',
     },
   },
   {
@@ -126,11 +157,16 @@ const REVIEWS: Review[] = [
 
 export const ProductPlusPage: React.FC = () => {
   const { t } = useLanguage();
+  const { currency, formatPrice } = useCurrency();
+  const { addItem } = useCart();
   const { setEnlargeImage, setNotifyProduct } = useModals();
+  const [searchParams] = useSearchParams();
+  const addedPlan = searchParams.get('addedPlan');
 
   const [imgIdx, setImgIdx] = useState(0);
   const [selectedVariant, setSelectedVariant] = useState<Variant>(VARIANTS[0]);
   const [qty, setQty] = useState(1);
+  const [justAdded, setJustAdded] = useState(false);
   const [openAcc, setOpenAcc] = useState<number | null>(0);
   const [filterRating, setFilterRating] = useState<string>('all');
   const [sortBy, setSortBy] = useState<string>('recent');
@@ -145,10 +181,12 @@ export const ProductPlusPage: React.FC = () => {
       body: (
         <>
           <p>
-            Looks like a standard KK-82MS-D, but hides a quad-core CPU, 4K autofocus camera, Wi-Fi 6 / 4G LTE, and frontier AI integration inside.
+            {selectedVariant.id === 'legacy'
+              ? 'Looks like a standard KK-82MS-D, but hides a quad-core CPU, 4K autofocus camera, Wi-Fi 6 / 4G LTE, and built-in AI integration inside.'
+              : 'Standard scientific calculator hardware paired with separate AI Assistant access for algebra, calculus, and everyday study calculations.'}
           </p>
           <p>
-            <Link to="/importantnotice" style={{ color: '#281A39', textDecoration: 'underline', fontWeight: 600 }}>
+            <Link to="/importantnotice" style={{ color: '#141413', textDecoration: 'underline', fontWeight: 600 }}>
               Click here to learn about Cryptiva Bits →
             </Link>
           </p>
@@ -222,7 +260,7 @@ export const ProductPlusPage: React.FC = () => {
     .sort((a, b) => (sortBy === 'high' ? b.rating - a.rating : 0));
 
   return (
-    <div className="cb-subpage" style={{ background: '#F6F6F6' }}>
+    <div className="cb-subpage cb-product-page-wrap" style={{ background: '#F4F3EF' }}>
       <div className="cb-subpage-inner" style={{ maxWidth: 1120 }}>
         {/* Breadcrumb */}
         <div
@@ -234,29 +272,55 @@ export const ProductPlusPage: React.FC = () => {
             gap: 12,
             marginBottom: 24,
             fontSize: 14,
-            color: '#5C5168',
+            color: '#575550',
           }}
         >
           <div>
             <Link to="/" style={{ textDecoration: 'underline' }}>
               {t('Home', '首頁')}
             </Link>{' '}
-            / <span style={{ color: '#281A39', fontWeight: 600 }}>Cryptiva Bits+</span>
+            / <span style={{ color: '#141413', fontWeight: 600 }}>Cryptiva Bits</span>
           </div>
-          <Link
-            to="/product-page/cryptiva-bits-legacy-product"
-            style={{ color: '#5C5168', textDecoration: 'underline', fontSize: 14 }}
-          >
-            {t('Looking for Cryptiva Bits (Legacy Product)?', '尋找 Cryptiva Bits (舊款型號)？')}
-          </Link>
         </div>
+
+        {addedPlan && (
+          <div
+            style={{
+              background: '#EBF7EE',
+              border: '1px solid #B7E1C4',
+              color: '#19703B',
+              borderRadius: 4,
+              padding: '12px 16px',
+              marginBottom: 20,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: 10,
+              fontSize: 14.5,
+              fontWeight: 600,
+            }}
+          >
+            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <CheckCircle2 size={18} />
+              {t(
+                `Cryptiva Bits+ has been added to your cart (selected alongside ${addedPlan}).`,
+                `已將 Cryptiva Bits+ 加入購物車（搭配您選擇的 ${addedPlan}）。`,
+                `Naidagdag na ang Cryptiva Bits+ sa iyong cart (kasama ang napiling ${addedPlan}).`,
+              )}
+            </span>
+            <Link to="/cart-page" style={{ textDecoration: 'underline', color: '#19703B', fontWeight: 700 }}>
+              {t('View Cart →', '前往購物車 →', 'Tingnan ang Cart →')}
+            </Link>
+          </div>
+        )}
 
         {/* Main 2-column Product Showcase */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-            gap: 48,
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
+            gap: 'clamp(24px, 4vw, 48px)',
             alignItems: 'start',
           }}
         >
@@ -266,10 +330,10 @@ export const ProductPlusPage: React.FC = () => {
               style={{
                 position: 'relative',
                 background: '#FFFFFF',
-                borderRadius: 16,
+                borderRadius: 4,
                 overflow: 'hidden',
-                boxShadow: '0 8px 26px rgba(40, 26, 57, 0.08)',
-                border: '1px solid rgba(40, 26, 57, 0.06)',
+                boxShadow: '0 8px 26px rgba(20, 20, 19, 0.08)',
+                border: '1px solid rgba(20, 20, 19, 0.06)',
               }}
             >
               <img
@@ -290,7 +354,7 @@ export const ProductPlusPage: React.FC = () => {
                   borderRadius: '50%',
                   border: 'none',
                   background: 'rgba(255,255,255,0.9)',
-                  color: '#281A39',
+                  color: '#141413',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -369,7 +433,7 @@ export const ProductPlusPage: React.FC = () => {
                     height: 60,
                     padding: 2,
                     borderRadius: 8,
-                    border: i === imgIdx ? '2px solid #281A39' : '1px solid #D5D2DA',
+                    border: i === imgIdx ? '2px solid #141413' : '1px solid #D8D5CD',
                     background: '#FFFFFF',
                     cursor: 'pointer',
                     overflow: 'hidden',
@@ -384,62 +448,129 @@ export const ProductPlusPage: React.FC = () => {
               ))}
             </div>
 
-            {/* Product Feature Copy below Gallery */}
+            {/* Price directly below Images, followed by Model Features */}
             <div
               style={{
                 background: '#FFFFFF',
-                borderRadius: 16,
-                padding: '28px 30px',
-                marginTop: 22,
-                boxShadow: '0 4px 16px rgba(40,26,57,0.05)',
-                color: '#281A39',
+                borderRadius: 4,
+                padding: '22px 24px',
+                marginTop: 18,
+                boxShadow: '0 4px 16px rgba(20,20,19,0.05)',
+                border: '1px solid rgba(20, 20, 19, 0.06)',
+                color: '#141413',
                 lineHeight: 1.68,
               }}
             >
-              <p style={{ fontWeight: 700, fontSize: 17, margin: '0 0 8px' }}>
-                ✨ Purchase Cryptiva Bits+ now &amp; Get a Free 30-Day AI Plan ($20 value)!
+              {/* Price + Name + Rating */}
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'space-between',
+                  alignItems: 'baseline',
+                  gap: 10,
+                  paddingBottom: 14,
+                  marginBottom: 16,
+                  borderBottom: '1px solid #D8D5CD',
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: '#575550', marginBottom: 4 }}>
+                    {selectedVariant.productName}
+                  </div>
+                  <div style={{ fontSize: 30, fontWeight: 800, color: '#141413', lineHeight: 1.1 }}>
+                    {formatPrice(selectedVariant.price)}{' '}
+                    <span style={{ fontSize: 14, fontWeight: 600, color: '#575550' }}>{currency}</span>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div style={{ display: 'flex', color: '#E8A317' }}>
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Star key={i} size={15} fill="currentColor" />
+                    ))}
+                  </div>
+                  <a href="#reviews" style={{ fontSize: 13, fontWeight: 600, color: '#575550', textDecoration: 'underline' }}>
+                    5.0 (126)
+                  </a>
+                </div>
+              </div>
+
+              {/* Quick model switcher directly under price */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 18 }}>
+                {VARIANTS.map((v) => {
+                  const active = v.id === selectedVariant.id;
+                  return (
+                    <button
+                      key={v.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedVariant(v);
+                        setImgIdx(v.galleryIndex);
+                      }}
+                      style={{
+                        padding: '7px 14px',
+                        borderRadius: 999,
+                        border: active ? '2px solid #141413' : '1px solid #C6C2B8',
+                        background: active ? '#141413' : '#FFFFFF',
+                        color: active ? '#FFFFFF' : '#141413',
+                        fontSize: 13,
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {v.id === 'wifi' ? 'Bits+' : 'Legacy'} · {formatPrice(v.price)}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p style={{ fontWeight: 700, fontSize: 16.5, margin: '0 0 8px' }}>
+                ✨ Purchase {selectedVariant.productName} now &amp; Get a Free 365-Day AI Plan ({formatPrice(20, { compactWhole: true })} value)!
               </p>
-              <p style={{ margin: '0 0 18px', fontSize: 14, color: '#5C5168' }}>
+              <p style={{ margin: '0 0 16px', fontSize: 14, color: '#575550' }}>
                 Just enter your device ID on the backend panel to claim your plan after purchase! (Note: the AI Plan period begins upon purchase.)
               </p>
 
               <p style={{ fontWeight: 700, fontSize: 16, margin: '0 0 10px' }}>
-                🚀 Key Features:
+                🚀 {selectedVariant.id === 'legacy' ? 'Legacy' : 'Bits+'} Key Features:
               </p>
-              <ul style={{ paddingLeft: 20, margin: '0 0 20px', fontSize: 15, color: '#463A55' }}>
-                <li>Real calculator hardware supporting full scientific functions</li>
-                <li>AI Assistant built-in (GPT6.2 Astra, Gemini 4 Neon, Claude Fable 5.2 &amp; more)</li>
-                <li>Online Search, Custom Prompts, Upload PDF files to AI &amp; Custom AI API integration</li>
-                <li>Web-to-Calculator Chatroom &amp; Cloud File Viewer with LaTeX equation support</li>
-                <li>4K Autofocus Rear Camera + Live Camera Preview &amp; Image Preview</li>
-                <li>Dual-band Wi-Fi 6 (2.4 / 5 GHz) &amp; Optional 4G LTE CAT-1</li>
+              <ul style={{ paddingLeft: 20, margin: '0 0 18px', fontSize: 15, color: '#3A3935' }}>
+                {VARIANT_FEATURES[selectedVariant.id].map((feat) => (
+                  <li key={feat} style={{ marginBottom: 4 }}>
+                    {feat}
+                  </li>
+                ))}
               </ul>
 
               <p style={{ fontWeight: 700, fontSize: 15, margin: '0 0 6px' }}>📦 What’s Included:</p>
-              <p style={{ margin: '0 0 14px', fontSize: 15, color: '#463A55' }}>
-                1x Cryptiva Bits+ Calculator · 1x Charging Cable · Quick Start Access to User Manual
+              <p style={{ margin: selectedVariant.id === 'legacy' ? '0 0 14px' : 0, fontSize: 15, color: '#3A3935' }}>
+                1x {selectedVariant.productName} Calculator · 1x Charging Cable · Quick Start Access to User Manual
               </p>
 
-              <p style={{ fontWeight: 700, fontSize: 15, margin: '0 0 6px' }}>📱 4G Version SIM Guide:</p>
-              <p style={{ margin: 0, fontSize: 15, color: '#463A55' }}>
-                For the WiFi+4G model, an IoT nano SIM card is required (not included).{' '}
-                <Link
-                  to="/s/f/why-can-t-my-7-cal"
-                  style={{ color: '#281A39', fontWeight: 700, textDecoration: 'underline' }}
-                >
-                  Read our 4G SIM Setup Guide →
-                </Link>
-              </p>
+              {selectedVariant.id === 'legacy' && (
+                <>
+                  <p style={{ fontWeight: 700, fontSize: 15, margin: '0 0 6px' }}>📱 4G Version SIM Guide:</p>
+                  <p style={{ margin: 0, fontSize: 15, color: '#3A3935' }}>
+                    For the WiFi+4G model, an IoT nano SIM card is required (not included).{' '}
+                    <Link
+                      to="/s/f/why-can-t-my-7-cal"
+                      style={{ color: '#141413', fontWeight: 700, textDecoration: 'underline' }}
+                    >
+                      Read our 4G SIM Setup Guide →
+                    </Link>
+                  </p>
+                </>
+              )}
             </div>
           </div>
 
           {/* Right Column: Buy Box + Accordions */}
           <div>
-            <h1 style={{ fontSize: 36, fontWeight: 700, margin: '0 0 8px', color: '#281A39' }}>
-              Cryptiva Bits+
+            <h1 style={{ fontSize: 'clamp(28px, 4vw, 36px)', fontWeight: 700, margin: '0 0 8px', color: '#141413' }}>
+              {selectedVariant.productName}
             </h1>
-            <div style={{ fontSize: 28, fontWeight: 700, color: '#281A39', marginBottom: 14 }}>
-              ${selectedVariant.price.toFixed(2)}
+            <div style={{ fontSize: 28, fontWeight: 700, color: '#141413', marginBottom: 14 }}>
+              {formatPrice(selectedVariant.price)} <span style={{ fontSize: 14, color: '#575550' }}>{currency}</span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
@@ -448,30 +579,32 @@ export const ProductPlusPage: React.FC = () => {
                   <Star key={i} size={17} fill="currentColor" />
                 ))}
               </div>
-              <a href="#reviews" style={{ fontSize: 14, fontWeight: 600, color: '#5C5168', textDecoration: 'underline' }}>
+              <a href="#reviews" style={{ fontSize: 14, fontWeight: 600, color: '#575550', textDecoration: 'underline' }}>
                 5.0 | 126 reviews
               </a>
             </div>
 
-            <Link
-              to="/s/f/why-can-t-my-7-cal"
-              style={{
-                display: 'block',
-                padding: '10px 14px',
-                background: '#ECE8F1',
-                borderRadius: 10,
-                fontSize: 13.5,
-                fontWeight: 600,
-                color: '#281A39',
-                marginBottom: 20,
-              }}
-            >
-              📶 WiFi+4G Model: Check supported IoT SIM requirements &amp; setup steps →
-            </Link>
+            {selectedVariant.id === 'legacy' && (
+              <Link
+                to="/s/f/why-can-t-my-7-cal"
+                style={{
+                  display: 'block',
+                  padding: '10px 14px',
+                  background: '#ECEAE4',
+                  borderRadius: 4,
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  color: '#141413',
+                  marginBottom: 20,
+                }}
+              >
+                📶 WiFi+4G Model: Check supported IoT SIM requirements &amp; setup steps →
+              </Link>
+            )}
 
             {/* Variant Picker */}
             <div style={{ marginBottom: 20 }}>
-              <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 10, color: '#281A39' }}>
+              <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 10, color: '#141413' }}>
                 {t('Model', '型號')} *
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -485,9 +618,9 @@ export const ProductPlusPage: React.FC = () => {
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '12px 16px',
-                        borderRadius: 10,
-                        border: active ? '2px solid #281A39' : '1px solid #C3BFC7',
-                        background: active ? '#F3EFF8' : '#FFFFFF',
+                        borderRadius: 4,
+                        border: active ? '2px solid #141413' : '1px solid #C6C2B8',
+                        background: active ? '#ECEAE4' : '#FFFFFF',
                         cursor: 'pointer',
                         fontWeight: active ? 700 : 500,
                       }}
@@ -497,12 +630,15 @@ export const ProductPlusPage: React.FC = () => {
                           type="radio"
                           name="variant"
                           checked={active}
-                          onChange={() => setSelectedVariant(v)}
-                          style={{ accentColor: '#281A39' }}
+                          onChange={() => {
+                            setSelectedVariant(v);
+                            setImgIdx(v.galleryIndex);
+                          }}
+                          style={{ accentColor: '#141413' }}
                         />
-                        {t(v.label, v.zhLabel)}
+                        {t(v.label, v.zhLabel, v.filLabel)}
                       </span>
-                      <span>${v.price.toFixed(2)}</span>
+                      <span>{formatPrice(v.price)}</span>
                     </label>
                   );
                 })}
@@ -516,7 +652,7 @@ export const ProductPlusPage: React.FC = () => {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  border: '1px solid #C3BFC7',
+                  border: '1px solid #C6C2B8',
                   borderRadius: 8,
                   background: '#FFFFFF',
                 }}
@@ -539,34 +675,86 @@ export const ProductPlusPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Out of Stock + Notify button */}
+            {/* Add to Cart */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 28 }}>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: '#19703B' }}>
+                ● {t('In Stock · Available Now', '現貨供應中 · 可立即訂購', 'May Stock · Available Ngayon')}
+              </div>
               <button
                 type="button"
-                disabled
                 className="cb-btn-primary"
-                style={{ width: '100%', opacity: 0.55 }}
+                style={{ width: '100%', gap: 8 }}
+                onClick={() => {
+                  addItem({
+                    id: `cryptiva-bits-${selectedVariant.id}`,
+                    name: selectedVariant.productName,
+                    variant: selectedVariant.label,
+                    price: selectedVariant.price,
+                    quantity: qty,
+                    image: selectedVariant.image,
+                  });
+                  setJustAdded(true);
+                  window.setTimeout(() => setJustAdded(false), 3500);
+                }}
               >
-                {t('Out of Stock', '暫時缺貨')}
+                <ShoppingBag size={18} />
+                <span>{t('Add to Cart', '加入購物車', 'Idagdag sa Cart')}</span>
               </button>
-              <button
-                type="button"
-                className="cb-btn-secondary"
-                style={{ width: '100%' }}
-                onClick={() =>
-                  setNotifyProduct({ title: 'Cryptiva Bits+', variant: selectedVariant.label })
-                }
-              >
-                {t('Notify When Available', '貨到通知我')}
-              </button>
+              {justAdded && (
+                <Link
+                  to="/cart-page"
+                  style={{
+                    textAlign: 'center',
+                    fontSize: 14,
+                    fontWeight: 700,
+                    color: '#19703B',
+                    textDecoration: 'underline',
+                  }}
+                >
+                  {t('Added to Cart! View My Cart →', '已加入購物車！前往查看 →', 'Naidagdag sa Cart! Tingnan →')}
+                </Link>
+              )}
+            </div>
+
+            {/* Bundle & Delivery Disclosure Summary */}
+            <div
+              style={{
+                background: '#FFFFFF',
+                borderRadius: 4,
+                border: '1px solid rgba(20, 20, 19, 0.1)',
+                padding: '16px 18px',
+                marginBottom: 22,
+                fontSize: 13.5,
+                lineHeight: 1.6,
+                color: '#3A3935',
+              }}
+            >
+              <div style={{ fontWeight: 700, color: '#141413', marginBottom: 6 }}>
+                Scientific calculator with separate premium AI access
+              </div>
+              <ul style={{ margin: '0 0 8px', paddingLeft: 18 }}>
+                <li><strong>Delivery in India:</strong> 1 to 28 calendar days from order confirmation (preparation, dispatch and transit combined).</li>
+                <li><strong>No commercial warranty:</strong> Cryptiva does not offer a commercial warranty on custom orders. Your legal rights remain unchanged.</li>
+              </ul>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, fontSize: 13, fontWeight: 600 }}>
+                <Link to="/importantnotice" style={{ color: '#141413', textDecoration: 'underline' }}>
+                  Product Disclosure
+                </Link>
+                <Link to="/terms-and-conditions" style={{ color: '#141413', textDecoration: 'underline' }}>
+                  Terms &amp; Conditions (v2.0)
+                </Link>
+                <Link to="/ai-plan-policy" style={{ color: '#141413', textDecoration: 'underline' }}>
+                  AI Plan Policy
+                </Link>
+              </div>
             </div>
 
             {/* 7 Accordions */}
             <div
               style={{
                 background: '#FFFFFF',
-                borderRadius: 14,
-                border: '1px solid rgba(40, 26, 57, 0.08)',
+                borderRadius: 4,
+                border: '1px solid rgba(20, 20, 19, 0.08)',
                 overflow: 'hidden',
               }}
             >
@@ -576,7 +764,7 @@ export const ProductPlusPage: React.FC = () => {
                   <div
                     key={acc.title}
                     style={{
-                      borderBottom: i < accordions.length - 1 ? '1px solid #EAE6EE' : 'none',
+                      borderBottom: i < accordions.length - 1 ? '1px solid #D8D5CD' : 'none',
                     }}
                   >
                     <button
@@ -593,7 +781,7 @@ export const ProductPlusPage: React.FC = () => {
                         fontSize: 14,
                         fontWeight: 700,
                         letterSpacing: '0.03em',
-                        color: '#281A39',
+                        color: '#141413',
                         cursor: 'pointer',
                         textAlign: 'left',
                       }}
@@ -608,7 +796,7 @@ export const ProductPlusPage: React.FC = () => {
                       />
                     </button>
                     {isOpen && (
-                      <div style={{ padding: '0 20px 18px', fontSize: 14.5, lineHeight: 1.65, color: '#463A55' }}>
+                      <div style={{ padding: '0 20px 18px', fontSize: 14.5, lineHeight: 1.65, color: '#3A3935' }}>
                         {acc.body}
                       </div>
                     )}
@@ -623,11 +811,11 @@ export const ProductPlusPage: React.FC = () => {
         <section
           id="reviews"
           style={{
-            marginTop: 68,
+            marginTop: 54,
             background: '#FFFFFF',
-            borderRadius: 18,
-            padding: '40px 36px',
-            boxShadow: '0 4px 18px rgba(40, 26, 57, 0.06)',
+            borderRadius: 4,
+            padding: 'clamp(22px, 4vw, 40px) clamp(18px, 4vw, 36px)',
+            boxShadow: '0 4px 18px rgba(20, 20, 19, 0.06)',
           }}
         >
           <div
@@ -637,13 +825,13 @@ export const ProductPlusPage: React.FC = () => {
               justifyContent: 'space-between',
               alignItems: 'center',
               gap: 18,
-              borderBottom: '1px solid #EAE6EE',
+              borderBottom: '1px solid #D8D5CD',
               paddingBottom: 24,
               marginBottom: 26,
             }}
           >
             <div>
-              <h2 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 8px', color: '#281A39' }}>
+              <h2 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 8px', color: '#141413' }}>
                 {t('Reviews', '用戶評價')}
               </h2>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -653,7 +841,7 @@ export const ProductPlusPage: React.FC = () => {
                     <Star key={i} size={20} fill="currentColor" />
                   ))}
                 </div>
-                <span style={{ fontSize: 14, color: '#5C5168' }}>Based on 126 reviews</span>
+                <span style={{ fontSize: 14, color: '#575550' }}>Based on 126 reviews</span>
               </div>
             </div>
 
@@ -662,7 +850,7 @@ export const ProductPlusPage: React.FC = () => {
                 value={filterRating}
                 onChange={(e) => setFilterRating(e.target.value)}
                 aria-label="Filter by rating"
-                style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid #C3BFC7', fontSize: 14 }}
+                style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid #C6C2B8', fontSize: 14 }}
               >
                 <option value="all">Filter by Rating: All</option>
                 <option value="5">5 Stars</option>
@@ -673,7 +861,7 @@ export const ProductPlusPage: React.FC = () => {
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort reviews"
-                style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid #C3BFC7', fontSize: 14 }}
+                style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid #C6C2B8', fontSize: 14 }}
               >
                 <option value="recent">Sort by: Most Recent</option>
                 <option value="high">Sort by: Highest Rating</option>
@@ -710,9 +898,9 @@ export const ProductPlusPage: React.FC = () => {
                 setReviewFormOpen(false);
               }}
               style={{
-                background: '#F8F6FB',
+                background: '#F4F3EF',
                 padding: 20,
-                borderRadius: 12,
+                borderRadius: 4,
                 marginBottom: 24,
                 display: 'flex',
                 flexDirection: 'column',
@@ -725,7 +913,7 @@ export const ProductPlusPage: React.FC = () => {
                 placeholder="Your name"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                style={{ padding: '10px 12px', borderRadius: 8, border: '1px solid #C3BFC7' }}
+                style={{ padding: '10px 12px', borderRadius: 8, border: '1px solid #C6C2B8' }}
               />
               <textarea
                 required
@@ -733,7 +921,7 @@ export const ProductPlusPage: React.FC = () => {
                 placeholder="Share your experience with Cryptiva Bits+..."
                 value={newBody}
                 onChange={(e) => setNewBody(e.target.value)}
-                style={{ padding: 12, borderRadius: 8, border: '1px solid #C3BFC7' }}
+                style={{ padding: 12, borderRadius: 8, border: '1px solid #C6C2B8' }}
               />
               <div>
                 <button type="submit" className="cb-btn-primary">
@@ -748,7 +936,7 @@ export const ProductPlusPage: React.FC = () => {
               <div
                 key={rev.id}
                 style={{
-                  borderBottom: '1px solid #F0EDF4',
+                  borderBottom: '1px solid #E2DFD7',
                   paddingBottom: 22,
                 }}
               >
@@ -770,7 +958,7 @@ export const ProductPlusPage: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <span style={{ fontSize: 13, color: '#8F8898' }}>{rev.date}</span>
+                  <span style={{ fontSize: 13, color: '#72706B' }}>{rev.date}</span>
                 </div>
 
                 <div style={{ display: 'flex', color: '#E8A317', margin: '6px 0 8px' }}>
@@ -782,7 +970,7 @@ export const ProductPlusPage: React.FC = () => {
                 {rev.title && (
                   <div style={{ fontWeight: 700, marginBottom: 4, fontSize: 15 }}>{rev.title}</div>
                 )}
-                <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.6, color: '#463A55' }}>
+                <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.6, color: '#3A3935' }}>
                   {rev.body}
                 </p>
 
@@ -805,17 +993,17 @@ export const ProductPlusPage: React.FC = () => {
                 {rev.reply && (
                   <div
                     style={{
-                      background: '#F6F4F9',
-                      borderLeft: '3px solid #281A39',
+                      background: '#F4F3EF',
+                      borderLeft: '3px solid #141413',
                       padding: '12px 16px',
                       borderRadius: '0 10px 10px 0',
                       fontSize: 14,
-                      color: '#463A55',
+                      color: '#3A3935',
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                      <strong style={{ color: '#281A39' }}>Cryptiva Bits Team replied:</strong>
-                      <span style={{ fontSize: 12, color: '#8F8898' }}>{rev.reply.date}</span>
+                      <strong style={{ color: '#141413' }}>Cryptiva Bits Team replied:</strong>
+                      <span style={{ fontSize: 12, color: '#72706B' }}>{rev.reply.date}</span>
                     </div>
                     {rev.reply.body}
                   </div>
@@ -824,6 +1012,34 @@ export const ProductPlusPage: React.FC = () => {
             ))}
           </div>
         </section>
+      </div>
+
+      {/* Sticky Mobile Bottom Buy Bar */}
+      <div className="cb-mobile-buy-bar">
+        <div className="cb-mobile-buy-info">
+          <div className="cb-mobile-buy-name">{selectedVariant.productName}</div>
+          <div className="cb-mobile-buy-price">{formatPrice(selectedVariant.price)}</div>
+        </div>
+        <button
+          type="button"
+          className="cb-btn-primary cb-mobile-buy-btn"
+          style={{ gap: 6 }}
+          onClick={() => {
+            addItem({
+              id: `cryptiva-bits-${selectedVariant.id}`,
+              name: selectedVariant.productName,
+              variant: selectedVariant.label,
+              price: selectedVariant.price,
+              quantity: qty,
+              image: selectedVariant.image,
+            });
+            setJustAdded(true);
+            window.setTimeout(() => setJustAdded(false), 3500);
+          }}
+        >
+          <ShoppingBag size={16} />
+          <span>{t('Add to Cart', '加入購物車', 'Idagdag sa Cart')}</span>
+        </button>
       </div>
     </div>
   );

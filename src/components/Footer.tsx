@@ -21,36 +21,23 @@ export const Footer: React.FC = () => {
             <h4>{t('Follow Us', '追蹤我們')}</h4>
             <div className="cb-footer-social-grid">
               <a
-                href="https://discord.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Cryptiva Bits Discord"
-              >
-                <img src="/media/img/11062b_06b8fba6b104430da4abdb0c1ac35673~mv2.png" alt="Discord" />
-              </a>
-              <a
-                href="https://www.tiktok.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Cryptiva Bits TikTok"
-              >
-                <img src="/media/img/11062b_7edd292d29b34c309100535a26dc5033~mv2.png" alt="TikTok" />
-              </a>
-              <a
-                href="https://www.youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Cryptiva Bits YouTube"
-              >
-                <img src="/media/img/11062b_c67939a99eaf442d95d3f851857ceedf~mv2.png" alt="YouTube" />
-              </a>
-              <a
                 href="https://www.instagram.com/cryptivabits/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Cryptiva Bits Instagram @cryptivabits"
               >
                 <img src="/media/img/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png" alt="Instagram" />
+              </a>
+              <a
+                href="https://wa.me/639481466045"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Cryptiva Bits WhatsApp Chat"
+                style={{ background: '#25D366', color: '#FFFFFF', borderRadius: 8 }}
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
               </a>
             </div>
           </div>
@@ -64,9 +51,6 @@ export const Footer: React.FC = () => {
                 {t('Cryptiva Bits User Manual', 'Cryptiva Bits 使用手冊')}
               </Link>
               <Link to="/importantnotice">{t('Launch Overview', '首發回顧與公告')}</Link>
-              <Link to="/product-page/cryptiva-bits-legacy-product">
-                {t('Legacy Product', '初代經典產品')}
-              </Link>
             </div>
           </div>
 
@@ -79,6 +63,9 @@ export const Footer: React.FC = () => {
               <Link to="/shipping-policy">{t('Shipping Policy', '運送政策')}</Link>
               <Link to="/return-refund-warranty-policy">
                 {t('Return, Refund & Warranty', '退貨、退款與保固')}
+              </Link>
+              <Link to="/ai-plan-policy">
+                {t('AI Plan & Acceptable Use', 'AI 方案與使用規範', 'Planong AI at Patakaran sa Paggamit')}
               </Link>
             </div>
           </div>
@@ -96,17 +83,12 @@ export const Footer: React.FC = () => {
               >
                 Instagram: @cryptivabits
               </a>
-              <a href="tel:+639481466045">
-                {t('Phone / WhatsApp: +63 948 146 6045', '電話 / WhatsApp：+63 948 146 6045')}
-              </a>
               <a
-                href="https://discord.com"
+                href="https://wa.me/639481466045"
                 target="_blank"
                 rel="noreferrer"
-                className="cb-footer-support-row"
               >
-                <img src="/media/img/11062b_adb5b939714d4b898142c8bff0cc9346~mv2.png" alt="Discord" />
-                <span>{t('Discord - Faster help & support tickets', 'Discord - 快速協助與工單支援')}</span>
+                {t('WhatsApp Chat: +63 948 146 6045', 'WhatsApp 客服：+63 948 146 6045', 'WhatsApp Chat: +63 948 146 6045')}
               </a>
               <a href="mailto:support@cryptivabits.com">
                 {t('Email: support@cryptivabits.com · 11:00–20:00 HKT', '電郵：support@cryptivabits.com · 11:00–20:00 HKT')}

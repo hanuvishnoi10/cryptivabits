@@ -17,7 +17,7 @@ const BOT_REPLIES: Record<string, string> = {
   'what does cryptiva bits do?':
     'Cryptiva Bits+ is a scientific calculator with a built-in 4K autofocus camera and AI chat supporting GPT-6.2 Astra, Gemini 4 Neon, Claude Fable 5.2, Custom APIs, Chatroom sharing (up to 10 people), LaTeX display, Online/Offline files, and 240+ classic 82MS calculator functions.',
   "how's ai plan work?":
-    'Every Cryptiva Bits+ includes a Free 30-Day AI Plan with 500 credits. Afterward you can get the 30-Day AI Plan ($20 USD for 500 credits + free unlimited basic models), 100 AI Credits ($5 USD / 365 days), 500 AI Credits ($25 USD / 365 days), or bring your own API key.',
+    'Every Cryptiva Bits+ includes a Free 365-Day AI Plan with 2,000 credits. Afterward you can get the 365-Day AI Plan ($20 USD for 2,000 credits + free unlimited basic models), 500 AI Credits ($5 USD / 365 days), 2,200 AI Credits ($25 USD / 365 days), or bring your own API key. Credit consumption: Text query ≈ 1–1 credits · Image query ≈ 1–2 credits.',
   'supported sim card':
     'The Wi-Fi + 4G version uses a nano 4G IoT SIM card (LTE CAT-1), not included. We recommend global IoT SIMs like Hologram, or tested carriers such as amaysim (AU), SIMBA (SG), DIGI (ES), Partner (IL), Etisalat/du (UAE), FlexiFone/O2 (UK), and EIOT CLUB (US).',
 };
@@ -39,7 +39,7 @@ export const ChatBotWidget: React.FC = () => {
     const key = clean.toLowerCase();
     const matched =
       Object.entries(BOT_REPLIES).find(([k]) => key.includes(k.replace('?', '')))?.[1] ||
-      `Thanks for reaching out about "${clean}"! Check our FAQ page or contact support@cryptivabits.com (11:00–20:00 HKT) for detailed assistance.`;
+      `Thanks for reaching out about "${clean}"! Message us on WhatsApp (+63 948 146 6045), Instagram (@cryptivabits), or support@cryptivabits.com for fast assistance.`;
 
     setMessages((prev) => [
       ...prev,
@@ -55,7 +55,7 @@ export const ChatBotWidget: React.FC = () => {
         <div className="cb-chatbot-window" role="dialog" aria-label="Cryptiva Bits AI Bot">
           <div
             style={{
-              background: '#281A39',
+              background: '#141413',
               color: '#FFFFFF',
               padding: '14px 16px',
               display: 'flex',
@@ -89,7 +89,7 @@ export const ChatBotWidget: React.FC = () => {
               display: 'flex',
               flexDirection: 'column',
               gap: 12,
-              background: '#FAFAFC',
+              background: '#F4F3EF',
             }}
           >
             {messages.map((m, i) => (
@@ -99,11 +99,11 @@ export const ChatBotWidget: React.FC = () => {
                   alignSelf: m.sender === 'user' ? 'flex-end' : 'flex-start',
                   maxWidth: '85%',
                   padding: '10px 14px',
-                  borderRadius: 12,
+                  borderRadius: 4,
                   fontSize: 14,
                   lineHeight: 1.5,
-                  background: m.sender === 'user' ? '#281A39' : '#ECE9F0',
-                  color: m.sender === 'user' ? '#FFFFFF' : '#281A39',
+                  background: m.sender === 'user' ? '#141413' : '#ECEAE4',
+                  color: m.sender === 'user' ? '#FFFFFF' : '#141413',
                 }}
               >
                 {m.text}
@@ -111,7 +111,7 @@ export const ChatBotWidget: React.FC = () => {
             ))}
           </div>
 
-          <div style={{ padding: '10px 12px', borderTop: '1px solid #ECE9F0', background: '#FFFFFF' }}>
+          <div style={{ padding: '10px 12px', borderTop: '1px solid #ECEAE4', background: '#FFFFFF' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
               {SUGGESTED_QUESTIONS.map((q) => (
                 <button
@@ -121,10 +121,10 @@ export const ChatBotWidget: React.FC = () => {
                   style={{
                     background: '#F2EFF6',
                     border: '1px solid #DFDAE5',
-                    borderRadius: 16,
+                    borderRadius: 4,
                     padding: '5px 11px',
                     fontSize: 12,
-                    color: '#281A39',
+                    color: '#141413',
                     cursor: 'pointer',
                   }}
                 >
@@ -161,7 +161,7 @@ export const ChatBotWidget: React.FC = () => {
                   height: 38,
                   borderRadius: 8,
                   border: 'none',
-                  background: '#281A39',
+                  background: '#141413',
                   color: '#FFFFFF',
                   display: 'flex',
                   alignItems: 'center',
@@ -172,7 +172,7 @@ export const ChatBotWidget: React.FC = () => {
                 <Send size={16} />
               </button>
             </form>
-            <div style={{ textAlign: 'center', fontSize: 11, color: '#8F8898', marginTop: 6 }}>
+            <div style={{ textAlign: 'center', fontSize: 11, color: '#72706B', marginTop: 6 }}>
               Powered by Cryptiva Bits AI
             </div>
           </div>

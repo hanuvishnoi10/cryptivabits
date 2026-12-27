@@ -62,6 +62,11 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
     "id": "f89140bc-7dc2-4fe0-a4f5-a5b6f3f564ae",
     "title": "WiFi & 4G version",
     "sortOrder": 7.0
+  },
+  {
+    "id": "cb-orders-returns-policies",
+    "title": "Orders, Returns & Policies",
+    "sortOrder": 8.0
   }
 ];
 
@@ -149,7 +154,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
       },
       {
         "type": "img",
-        "src": "/media/brand/plus-5-tech-specs.png"
+        "src": "/media/brand/plus-5-tech-specs.webp"
       },
       {
         "type": "p",
@@ -194,7 +199,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
       },
       {
         "type": "img",
-        "src": "/media/brand/plus-7-comparison.png"
+        "src": "/media/brand/plus-7-comparison.webp"
       },
       {
         "type": "p",
@@ -363,11 +368,11 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
             "link": null
           },
           {
-            "text": "Discord",
+            "text": "WhatsApp (+63 948 146 6045) or Instagram (@cryptivabits)",
             "bold": false,
             "italic": false,
             "underline": true,
-            "link": "https://discord.gg/yr6M7cwy3d"
+            "link": "/contact"
           },
           {
             "text": " community for ready-to-use LaTeX prompts and other useful resources.",
@@ -498,11 +503,11 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
             "link": null
           },
           {
-            "text": "Discord community",
+            "text": "WhatsApp & Instagram support",
             "bold": false,
             "italic": false,
             "underline": true,
-            "link": " https://discord.gg/yr6M7cwy3d"
+            "link": "/contact"
           }
         ]
       },
@@ -836,11 +841,11 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
               "link": null
             },
             {
-              "text": "Discord",
+              "text": "WhatsApp (+63 948 146 6045) or Instagram (@cryptivabits)",
               "bold": false,
               "italic": false,
               "underline": true,
-              "link": "https://discord.gg/yr6M7cwy3d"
+              "link": "/contact"
             },
             {
               "text": " or email us so we can check availability for your address.",
@@ -1139,7 +1144,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
           ],
           [
             {
-              "text": "activation code for a 30-Day AI Plan",
+              "text": "activation code for a 365-Day AI Plan",
               "bold": true,
               "italic": false,
               "underline": false,
@@ -1376,11 +1381,11 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
               "link": null
             },
             {
-              "text": "Discord",
+              "text": "WhatsApp (+63 948 146 6045) or Instagram (@cryptivabits)",
               "bold": true,
               "italic": false,
               "underline": true,
-              "link": "https://discord.gg/yr6M7cwy3d"
+              "link": "/contact"
             },
             {
               "text": " and contact the admin to place your order.",
@@ -1882,7 +1887,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
           ],
           [
             {
-              "text": "GPT-6 Luna (free-30 Day AI Plan user)",
+              "text": "GPT-6 Luna (free-365 Day AI Plan user)",
               "bold": false,
               "italic": false,
               "underline": false,
@@ -1918,7 +1923,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
           ],
           [
             {
-              "text": "Claude Haiku 5.5 (free-30 Day AI Plan user)",
+              "text": "Claude Haiku 5.5 (free-365 Day AI Plan user)",
               "bold": false,
               "italic": false,
               "underline": false,
@@ -1999,7 +2004,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
           ],
           [
             {
-              "text": "Qwen 3.8 flash (free-30 Day AI Plan user)",
+              "text": "Qwen 3.8 flash (free-365 Day AI Plan user)",
               "bold": false,
               "italic": false,
               "underline": false,
@@ -2026,7 +2031,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
           ],
           [
             {
-              "text": "Deepseek-v4.1-flash (free-30 Day AI Plan user)",
+              "text": "Deepseek-v4.1-flash (free-365 Day AI Plan user)",
               "bold": false,
               "italic": false,
               "underline": false,
@@ -2100,30 +2105,14 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
         "items": [
           [
             {
-              "text": "30-Day AI Plan:",
+              "text": "365-Day AI Plan:",
               "bold": true,
               "italic": false,
               "underline": false,
               "link": null
             },
             {
-              "text": " $20 USD / 30 days, includes 500 credits. Free basic models remain available during the active period.",
-              "bold": false,
-              "italic": false,
-              "underline": false,
-              "link": null
-            }
-          ],
-          [
-            {
-              "text": "100 AI Credits:",
-              "bold": true,
-              "italic": false,
-              "underline": false,
-              "link": null
-            },
-            {
-              "text": " $5 USD one-time purchase, valid for 365 days.",
+              "text": " $20 USD / 365 days, includes 2,000 credits (Text query ≈ 1–1 credits · Image query ≈ 1–2 credits). Free basic models remain available during the active period.",
               "bold": false,
               "italic": false,
               "underline": false,
@@ -2139,7 +2128,23 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
               "link": null
             },
             {
-              "text": " $25 USD one-time purchase, valid for 365 days.",
+              "text": " $5 USD one-time purchase, valid for 365 days.",
+              "bold": false,
+              "italic": false,
+              "underline": false,
+              "link": null
+            }
+          ],
+          [
+            {
+              "text": "2,200 AI Credits:",
+              "bold": true,
+              "italic": false,
+              "underline": false,
+              "link": null
+            },
+            {
+              "text": " $25 USD one-time purchase, valid for 365 days.",
               "bold": false,
               "italic": false,
               "underline": false,
@@ -2193,10 +2198,6 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
         "runs": []
       },
       {
-        "type": "img",
-        "src": "/media/img/74a8a2_8dfc25d2855640d99cec180a3309164b~mv2.png"
-      },
-      {
         "type": "p",
         "runs": []
       }
@@ -2227,11 +2228,11 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
             "link": null
           },
           {
-            "text": "Youtube ",
+            "text": "our Contact page ",
             "bold": true,
             "italic": false,
             "underline": true,
-            "link": "https://www.youtube.com/@CryptivaBits/shorts"
+            "link": "/contact"
           },
           {
             "text": "channel or join our ",
@@ -2241,11 +2242,11 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
             "link": null
           },
           {
-            "text": "Discord",
+            "text": "WhatsApp (+63 948 146 6045) or Instagram (@cryptivabits)",
             "bold": true,
             "italic": false,
             "underline": true,
-            "link": "discord.gg/yr6M7cwy3d"
+            "link": "https://wa.me/639481466045"
           },
           {
             "text": " to view the demo.",
@@ -2546,7 +2547,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
         "type": "p",
         "runs": [
           {
-            "text": "And you are more than welcome to join our Discord community. There are the latex and other prompts specifically for the users.",
+            "text": "And you are more than welcome to join our WhatsApp & Instagram support. There are the latex and other prompts specifically for the users.",
             "bold": false,
             "italic": false,
             "underline": false,
@@ -2963,7 +2964,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
               "link": null
             },
             {
-              "text": "Models labeled \"Free\" are available to 30-Day AI Plan users without consuming AI credits.",
+              "text": "Models labeled \"Free\" are available to 365-Day AI Plan users without consuming AI credits.",
               "bold": false,
               "italic": false,
               "underline": false,
@@ -2979,7 +2980,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
               "link": null
             },
             {
-              "text": " AI credits are deducted based on the selected model and actual usage. This also applies to free-labeled models when used without an active 30-Day AI Plan.",
+              "text": " AI credits are deducted based on the selected model and actual usage. This also applies to free-labeled models when used without an active 365-Day AI Plan.",
               "bold": false,
               "italic": false,
               "underline": false,
@@ -2994,14 +2995,14 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
     "id": "a7e18779-36e6-4072-b47e-aacb7f54e90d",
     "categoryId": "d3bd89b8-16ed-403f-8615-20368ece5e20",
     "sortOrder": 10.0,
-    "question": "Why didn’t my 30-Day AI Plan add credits to my account?",
-    "slug": "why-didn-t-my-30-day",
+    "question": "Why didn’t my 365-Day AI Plan add credits to my account?",
+    "slug": "why-didn-t-my-365-day",
     "blocks": [
       {
         "type": "p",
         "runs": [
           {
-            "text": "Only one 30-Day AI Plan can be active within a 30-day period.",
+            "text": "Only one 365-Day AI Plan can be active within a 365-day period.",
             "bold": true,
             "italic": false,
             "underline": false,
@@ -3020,7 +3021,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
         "type": "p",
         "runs": [
           {
-            "text": "If you already have an active 30-Day AI Plan and purchase another one, the new plan will not add credits immediately.",
+            "text": "If you already have an active 365-Day AI Plan and purchase another one, the new plan will not add credits immediately.",
             "bold": false,
             "italic": false,
             "underline": false,
@@ -3032,7 +3033,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
         "type": "p",
         "runs": [
           {
-            "text": "The 500 credits from the newly purchased plan will be automatically issued at the start of the next plan cycle - once your current plan ends. As said, the newly purchased plan ",
+            "text": "The 2,000 credits from the newly purchased plan will be automatically issued at the start of the next plan cycle - once your current plan ends. As said, the newly purchased plan ",
             "bold": false,
             "italic": false,
             "underline": false,
@@ -3076,7 +3077,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
         "type": "p",
         "runs": [
           {
-            "text": "If you need additional credits during an active plan, please purchase 100 or 500 AI credits, which are added instantly to your account.",
+            "text": "If you need additional credits during an active plan, please purchase 500 or 2,200 AI credits, which are added instantly to your account.",
             "bold": false,
             "italic": false,
             "underline": false,
@@ -3097,7 +3098,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
         "type": "p",
         "runs": [
           {
-            "text": "To enjoy our platform models, you will need to have an AI Plan or AI credits. If you’re a 30-Day AI Plan user, once your credits run out, you can keep using the free model without interruption!",
+            "text": "To enjoy our platform models, you will need to have an AI Plan or AI credits. If you’re a 365-Day AI Plan user, once your credits run out, you can keep using the free model without interruption!",
             "bold": false,
             "italic": false,
             "underline": false,
@@ -3465,7 +3466,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
             "link": null
           },
           {
-            "text": "WiFi Version（Xtar 1620mWh AAA Required) — Discontinued Oct 13, 2026: Use Xtar AAA 1.5V 1620mWh rechargeable lithium batteries and charge it fully.",
+            "text": "WiFi Version（Xtar 1620mWh AAA Required) · Available: Use Xtar AAA 1.5V 1620mWh rechargeable lithium batteries and charge it fully.",
             "bold": false,
             "italic": false,
             "underline": false,
@@ -3479,7 +3480,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
     "id": "5d91c992-70c5-4fa0-8201-0952d75626e4",
     "categoryId": "636ff170-5526-40ae-b486-75b3ac251497",
     "sortOrder": 5.0,
-    "question": "Why can’t Cryptiva Bits Wi-Fi (XTAR 1620mWh AAA Required- discontinued) use standard alkaline batteries?",
+    "question": "Why can’t Cryptiva Bits Wi-Fi (XTAR 1620mWh AAA Required) use standard alkaline batteries?",
     "slug": "why-can-t-cryptiva-bits-wi",
     "blocks": [
       {
@@ -3552,7 +3553,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
         "type": "p",
         "runs": [
           {
-            "text": "Wi-Fi (XTAR 1620mWh AAA Required) Version — Discontinued in Oct 13, 2026",
+            "text": "Wi-Fi (XTAR 1620mWh AAA Required) Version · Built-in Rechargeable & XTAR AAA Available",
             "bold": false,
             "italic": false,
             "underline": false,
@@ -3564,7 +3565,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
         "type": "p",
         "runs": [
           {
-            "text": "The Wi-Fi (XTAR 1620mWh AAA Required) Version is no longer available for purchase. Existing users will not be affected. Warranty coverage, after-sales support, and continued use of the device will remain available as normal.",
+            "text": "Both the Built-in Battery and XTAR 1620mWh AAA Versions are available for purchase with full warranty coverage and after-sales support.",
             "bold": false,
             "italic": false,
             "underline": false,
@@ -3949,8 +3950,8 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
       {
         "type": "gallery",
         "images": [
-          "/media/brand/faq-resolution-comp.png",
-          "/media/img/74a8a2_f3cf98e1297f44fa84f31af2e21a7af5~mv2.png"
+          "/media/brand/faq-resolution-comp.webp",
+          "/media/img/74a8a2_f3cf98e1297f44fa84f31af2e21a7af5~mv2.webp"
         ]
       },
       {
@@ -4478,7 +4479,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
     "blocks": [
       {
         "type": "img",
-        "src": "/media/img/74a8a2_e0b8ee321fd742a1a6a3cff6da56eaeb~mv2.png"
+        "src": "/media/img/74a8a2_e0b8ee321fd742a1a6a3cff6da56eaeb~mv2.webp"
       },
       {
         "type": "p",
@@ -4578,7 +4579,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
             "link": null
           },
           {
-            "text": "— Discontinued in Oct 13, 2026",
+            "text": "· Built-in Rechargeable & XTAR AAA Available",
             "bold": true,
             "italic": true,
             "underline": false,
@@ -5006,7 +5007,7 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
       },
       {
         "type": "img",
-        "src": "/media/brand/faq-android-hotspot.png"
+        "src": "/media/brand/faq-android-hotspot.webp"
       },
       {
         "type": "p",
@@ -6249,6 +6250,195 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
           },
           {
             "text": ".",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "link": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cb-policy-faq-1",
+    "categoryId": "cb-orders-returns-policies",
+    "sortOrder": 1.0,
+    "question": "Does every order have custom hardware?",
+    "slug": "does-every-order-have-custom-hardware",
+    "blocks": [
+      {
+        "type": "p",
+        "runs": [
+          {
+            "text": "We process every order individually. The calculator is a standard scientific model. We prepare the calculator and separate plan selected in your order. Only modifications listed in your order summary are included.",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "link": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cb-policy-faq-2",
+    "categoryId": "cb-orders-returns-policies",
+    "sortOrder": 2.0,
+    "question": "Do I need a phone to calculate?",
+    "slug": "do-i-need-a-phone-to-calculate",
+    "blocks": [
+      {
+        "type": "p",
+        "runs": [
+          {
+            "text": "No. The calculator works independently. The separate AI service requires a compatible internet-connected device. It cannot scan questions through the calculator.",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "link": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cb-policy-faq-3",
+    "categoryId": "cb-orders-returns-policies",
+    "sortOrder": 3.0,
+    "question": "What if my replacement is out of stock?",
+    "slug": "what-if-my-replacement-is-out-of-stock",
+    "blocks": [
+      {
+        "type": "p",
+        "runs": [
+          {
+            "text": "You can decline an extended wait. We confirm available remedies, including any refund due, in writing. See clause 11 for the dates, updates and withdrawal process.",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "link": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cb-policy-faq-4",
+    "categoryId": "cb-orders-returns-policies",
+    "sortOrder": 4.0,
+    "question": "Must I accept a partial refund?",
+    "slug": "must-i-accept-a-partial-refund",
+    "blocks": [
+      {
+        "type": "p",
+        "runs": [
+          {
+            "text": "No. A keep-the-item offer is optional. Refusing it does not prevent a claim for a full refund where applicable.",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "link": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cb-policy-faq-5",
+    "categoryId": "cb-orders-returns-policies",
+    "sortOrder": 5.0,
+    "question": "Can I cancel after activating AI?",
+    "slug": "can-i-cancel-after-activating-ai",
+    "blocks": [
+      {
+        "type": "p",
+        "runs": [
+          {
+            "text": "Contact us with your order reference. For an accepted voluntary calculator return, you keep any working digital service you claimed at its separately agreed price. Activation does not remove rights for a defective or misdescribed order.",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "link": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cb-policy-faq-6",
+    "categoryId": "cb-orders-returns-policies",
+    "sortOrder": 6.0,
+    "question": "When will I receive a cancellation decision?",
+    "slug": "when-will-i-receive-a-cancellation-decision",
+    "blocks": [
+      {
+        "type": "p",
+        "runs": [
+          {
+            "text": "Within seven calendar days of your first request, including checks. We initiate approved refunds promptly and within 28 calendar days overall, or sooner if required. Bank posting time is separate.",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "link": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cb-policy-faq-7",
+    "categoryId": "cb-orders-returns-policies",
+    "sortOrder": 7.0,
+    "question": "How long does delivery take?",
+    "slug": "how-long-does-delivery-take",
+    "blocks": [
+      {
+        "type": "p",
+        "runs": [
+          {
+            "text": "We deliver physical orders in India within 1 to 28 calendar days from order confirmation. This includes order preparation, dispatch and transit. The maximum is 28 calendar days in total.",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "link": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cb-policy-faq-8",
+    "categoryId": "cb-orders-returns-policies",
+    "sortOrder": 8.0,
+    "question": "Where do I return the calculator?",
+    "slug": "where-do-i-return-the-calculator",
+    "blocks": [
+      {
+        "type": "p",
+        "runs": [
+          {
+            "text": "Contact Cryptiva before sending anything back. We arrange courier pickup for approved returns and provide collection instructions privately. Please do not send parcels to our registered office or the sender address on your package unless we direct you to do so. If pickup is unavailable, we will arrange another return method with you.",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "link": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cb-policy-faq-9",
+    "categoryId": "cb-orders-returns-policies",
+    "sortOrder": 9.0,
+    "question": "Does Cryptiva offer a warranty?",
+    "slug": "does-cryptiva-offer-a-warranty",
+    "blocks": [
+      {
+        "type": "p",
+        "runs": [
+          {
+            "text": "Cryptiva does not offer a commercial warranty on custom orders. Your legal rights remain unchanged, including the right to seek a remedy for a defective item, a deficient service or an order that differs from what we advertised.",
             "bold": false,
             "italic": false,
             "underline": false,

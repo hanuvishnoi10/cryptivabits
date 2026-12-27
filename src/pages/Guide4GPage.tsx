@@ -24,7 +24,7 @@ const renderRuns = (runs: FaqRun[]) =>
         <Link
           key={idx}
           to={run.link}
-          style={{ color: '#281A39', textDecoration: 'underline', fontWeight: 600 }}
+          style={{ color: '#141413', textDecoration: 'underline', fontWeight: 600 }}
         >
           {node}
         </Link>
@@ -34,7 +34,7 @@ const renderRuns = (runs: FaqRun[]) =>
           href={run.link}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: '#281A39', textDecoration: 'underline', fontWeight: 600 }}
+          style={{ color: '#141413', textDecoration: 'underline', fontWeight: 600 }}
         >
           {node}
         </a>
@@ -59,11 +59,11 @@ export const Guide4GPage: React.FC = () => {
     <div className="cb-subpage">
       <div className="cb-subpage-inner">
         <article className="cb-policy-doc">
-          <div style={{ marginBottom: 18, fontSize: 14, color: '#5C5168' }}>
+          <div style={{ marginBottom: 18, fontSize: 14, color: '#575550' }}>
             <Link to="/faq" style={{ textDecoration: 'underline' }}>
               {t('Frequently Asked Questions', '常見問題')}
             </Link>{' '}
-            / <span style={{ color: '#281A39', fontWeight: 600 }}>WiFi &amp; 4G version</span>
+            / <span style={{ color: '#141413', fontWeight: 600 }}>WiFi &amp; 4G version</span>
           </div>
 
           <h1 style={{ marginTop: 0, fontSize: 30 }}>
@@ -111,7 +111,7 @@ export const Guide4GPage: React.FC = () => {
                       src={block.src}
                       alt="4G SIM Setup Diagram"
                       onClick={() => setEnlargeImage(block.src)}
-                      style={{ maxWidth: '100%', borderRadius: 10, margin: '14px 0', cursor: 'zoom-in' }}
+                      style={{ maxWidth: '100%', borderRadius: 4, margin: '14px 0', cursor: 'zoom-in' }}
                     />
                   );
                 }

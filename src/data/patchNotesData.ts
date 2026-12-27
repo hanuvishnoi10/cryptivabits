@@ -150,7 +150,7 @@ export const PATCH_NOTES: PatchNoteEntry[] = [
       "· Same price → the newer one wins. When an older model and a newer flagship cost the same, we keep the newer flagship and retire the older one, so you always get the best performance for the same credits.",
       "",
       "2. Current platform models",
-      "OpenAI: GPT-6 Astra (Expensive), GPT-6.1 Sol, GPT-6 Luna, GPT-5.4 Mini(FREE-30 Day AI Plan user)",
+      "OpenAI: GPT-6 Astra (Expensive), GPT-6.1 Sol, GPT-6 Luna, GPT-5.4 Mini(FREE-365 Day AI Plan user)",
       "Anthropic: Claude Fable 5.1 (Expensive), Claude Opus 5.5, Claude Sonnet 5.5",
       "Google: Gemini 3.1 Pro, Gemini 3.8 Flash",
       "Kimi K3, Qwen 3.8 Max, Grok 4.7, MiMo v2.6 Pro",
@@ -390,7 +390,7 @@ export const PATCH_NOTES: PatchNoteEntry[] = [
       "Fixed several LaTeX rendering bugs on the device",
       "Added Code Interpreter sandbox support to all thinking models",
       "This allows the model to run Python code safely in a sandbox for math, debugging, charts, and other logic-heavy tasks",
-      "To use it, follow the shared prompt in ⁠https://discord.com/channels/1396394690860814417/1494626755514863616"
+      "Message our WhatsApp (+63 948 146 6045) or Instagram (@cryptivabits) for sample LaTeX prompts."
     ]
   },
   {

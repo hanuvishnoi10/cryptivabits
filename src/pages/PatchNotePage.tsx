@@ -36,10 +36,10 @@ export const PatchNotePage: React.FC = () => {
               <section
                 key={`${entry.version}-${idx}`}
                 style={{
-                  border: '1px solid #ECE8F0',
-                  borderRadius: 12,
+                  border: '1px solid #ECEAE4',
+                  borderRadius: 4,
                   padding: '20px 24px',
-                  background: '#FAFAFC',
+                  background: '#F4F3EF',
                 }}
               >
                 <div
@@ -54,7 +54,7 @@ export const PatchNotePage: React.FC = () => {
                 >
                   <h2 style={{ margin: 0, fontSize: 21 }}>{entry.version}</h2>
                   {entry.date && (
-                    <span style={{ fontSize: 14, color: '#8F8898', fontWeight: 600 }}>
+                    <span style={{ fontSize: 14, color: '#72706B', fontWeight: 600 }}>
                       {entry.date}
                     </span>
                   )}

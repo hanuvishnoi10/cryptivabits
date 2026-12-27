@@ -30,12 +30,12 @@ export const UserManualPage: React.FC = () => {
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: 16,
+            borderRadius: 4,
             padding: '46px 36px',
             maxWidth: 440,
             width: '100%',
             textAlign: 'center',
-            boxShadow: '0 8px 32px rgba(40, 26, 57, 0.08)',
+            boxShadow: '0 8px 32px rgba(20, 20, 19, 0.08)',
           }}
         >
           <div
@@ -43,20 +43,20 @@ export const UserManualPage: React.FC = () => {
               width: 56,
               height: 56,
               borderRadius: '50%',
-              background: '#F3EFF8',
+              background: '#ECEAE4',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 18px',
-              color: '#281A39',
+              color: '#141413',
             }}
           >
             <Lock size={26} />
           </div>
-          <h1 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 8px', color: '#281A39' }}>
+          <h1 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 8px', color: '#141413' }}>
             {t('Guest Area', '訪客專區')}
           </h1>
-          <p style={{ margin: '0 0 24px', color: '#5C5168', fontSize: 15 }}>
+          <p style={{ margin: '0 0 24px', color: '#575550', fontSize: 15 }}>
             {t(
               'Please enter the password included with your Cryptiva Bits package to view the User Manual.',
               '請輸入包裝隨附密碼以檢視 Cryptiva Bits 使用手冊。',
@@ -76,7 +76,7 @@ export const UserManualPage: React.FC = () => {
                 height: 44,
                 padding: '0 14px',
                 borderRadius: 8,
-                border: '1px solid #C3BFC7',
+                border: '1px solid #C6C2B8',
                 fontSize: 15,
               }}
             />
@@ -93,7 +93,7 @@ export const UserManualPage: React.FC = () => {
               marginTop: 16,
               background: 'transparent',
               border: 'none',
-              color: '#5C5168',
+              color: '#575550',
               fontSize: 13.5,
               textDecoration: 'underline',
               cursor: 'pointer',

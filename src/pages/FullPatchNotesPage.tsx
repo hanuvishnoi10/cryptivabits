@@ -45,9 +45,9 @@ export const FullPatchNotesPage: React.FC = () => {
                     marginBottom: 8,
                   }}
                 >
-                  <h2 style={{ margin: 0, fontSize: 20, color: '#281A39' }}>{entry.version}</h2>
+                  <h2 style={{ margin: 0, fontSize: 20, color: '#141413' }}>{entry.version}</h2>
                   {entry.date && (
-                    <span style={{ fontSize: 13.5, color: '#8F8898', fontWeight: 600 }}>
+                    <span style={{ fontSize: 13.5, color: '#72706B', fontWeight: 600 }}>
                       {entry.date}
                     </span>
                   )}

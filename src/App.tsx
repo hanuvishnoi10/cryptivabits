@@ -1,15 +1,16 @@
 import React, { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { CurrencyProvider } from './context/CurrencyContext';
 import { CartProvider } from './context/CartContext';
 import { ModalProvider } from './context/ModalContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { GlobalModals } from './components/Modals';
 import { ChatBotWidget } from './components/ChatBotWidget';
+import { CartToast } from './components/CartToast';
 import { HomePage } from './pages/HomePage';
 import { ProductPlusPage } from './pages/ProductPlusPage';
-import { ProductLegacyPage } from './pages/ProductLegacyPage';
 import { PricingPlansPage } from './pages/PricingPlansPage';
 import { FaqPage } from './pages/FaqPage';
 import { ImportantNoticePage } from './pages/ImportantNoticePage';
@@ -20,6 +21,7 @@ import { Guide4GPage } from './pages/Guide4GPage';
 import { CartPage } from './pages/CartPage';
 import { ContactPage } from './pages/ContactPage';
 import {
+  AiPlanPolicyPage,
   PrivacyPage,
   ReturnPolicyPage,
   ShippingPage,
@@ -52,6 +54,14 @@ const ZhRedirectPage: React.FC = () => {
   return <Navigate to="/" replace />;
 };
 
+const FilRedirectPage: React.FC = () => {
+  const { setLang } = useLanguage();
+  useEffect(() => {
+    setLang('fil');
+  }, [setLang]);
+  return <Navigate to="/" replace />;
+};
+
 const AppRoutes: React.FC = () => (
   <div className="cb-app-shell">
     <ScrollToTop />
@@ -60,9 +70,16 @@ const AppRoutes: React.FC = () => (
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/zh" element={<ZhRedirectPage />} />
+        <Route path="/fil" element={<FilRedirectPage />} />
         <Route path="/product-page/ai-calculator-with-camera" element={<ProductPlusPage />} />
-        <Route path="/product-page/cryptiva-bits-legacy-product" element={<ProductLegacyPage />} />
-        <Route path="/product-page/7-cal-legacy-product" element={<ProductLegacyPage />} />
+        <Route
+          path="/product-page/cryptiva-bits-legacy-product"
+          element={<Navigate to="/product-page/ai-calculator-with-camera" replace />}
+        />
+        <Route
+          path="/product-page/7-cal-legacy-product"
+          element={<Navigate to="/product-page/ai-calculator-with-camera" replace />}
+        />
         <Route path="/pricing-plans/list" element={<PricingPlansPage />} />
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/importantnotice" element={<ImportantNoticePage />} />
@@ -78,11 +95,13 @@ const AppRoutes: React.FC = () => (
         <Route path="/privacy-policy" element={<PrivacyPage />} />
         <Route path="/shipping-policy" element={<ShippingPage />} />
         <Route path="/return-refund-warranty-policy" element={<ReturnPolicyPage />} />
+        <Route path="/ai-plan-policy" element={<AiPlanPolicyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </main>
     <Footer />
     <ChatBotWidget />
+    <CartToast />
     <GlobalModals />
   </div>
 );
@@ -90,11 +109,13 @@ const AppRoutes: React.FC = () => (
 export default function App() {
   return (
     <LanguageProvider>
-      <CartProvider>
-        <ModalProvider>
-          <AppRoutes />
-        </ModalProvider>
-      </CartProvider>
+      <CurrencyProvider>
+        <CartProvider>
+          <ModalProvider>
+            <AppRoutes />
+          </ModalProvider>
+        </CartProvider>
+      </CurrencyProvider>
     </LanguageProvider>
   );
 }

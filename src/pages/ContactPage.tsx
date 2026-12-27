@@ -69,18 +69,18 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="cb-subpage" style={{ background: '#F6F6F6' }}>
+    <div className="cb-subpage" style={{ background: '#F4F3EF' }}>
       <div className="cb-subpage-inner" style={{ maxWidth: 1080 }}>
         {/* Header Banner */}
         <ScrollReveal>
           <div
             style={{
-              background: '#281A39',
+              background: '#141413',
               color: '#FFFFFF',
-              borderRadius: 20,
-              padding: '44px 36px',
-              marginBottom: 32,
-              boxShadow: '0 14px 36px rgba(40, 26, 57, 0.16)',
+              borderRadius: 4,
+              padding: 'clamp(24px, 4vw, 44px) clamp(18px, 4vw, 36px)',
+              marginBottom: 28,
+              boxShadow: '0 14px 36px rgba(20, 20, 19, 0.16)',
               display: 'flex',
               flexWrap: 'wrap',
               justifyContent: 'space-between',
@@ -92,8 +92,8 @@ export const ContactPage: React.FC = () => {
               <span
                 style={{
                   display: 'inline-block',
-                  background: '#BDE9FB',
-                  color: '#281A39',
+                  background: '#D9481E',
+                  color: '#141413',
                   fontSize: 12,
                   fontWeight: 700,
                   letterSpacing: '0.06em',
@@ -108,7 +108,7 @@ export const ContactPage: React.FC = () => {
               <h1 style={{ fontSize: 'clamp(32px, 4.4vw, 46px)', fontWeight: 700, margin: '0 0 12px', color: '#FFFFFF' }}>
                 {t('Contact Cryptiva Bits', '聯絡 Cryptiva Bits')}
               </h1>
-              <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.6, color: 'rgba(246, 246, 246, 0.88)' }}>
+              <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.6, color: 'rgba(244, 243, 239, 0.88)' }}>
                 {t(
                   'Reach us directly via Instagram, phone, WhatsApp, email, or submit a tracked support ticket below. We acknowledge complaints within 48 hours.',
                   '歡迎透過 Instagram、電話、WhatsApp、電郵直接聯絡我們，或在下方提交附帶編號的客服工單。',
@@ -120,19 +120,21 @@ export const ContactPage: React.FC = () => {
               style={{
                 background: 'rgba(255, 255, 255, 0.09)',
                 border: '1px solid rgba(255, 255, 255, 0.16)',
-                borderRadius: 14,
+                borderRadius: 4,
                 padding: '18px 22px',
                 minWidth: 230,
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, marginBottom: 6 }}>
-                <Clock size={17} color="#BDE9FB" />
+                <Clock size={17} color="#D9481E" />
                 <span>{t('Support Hours', '服務時間')}</span>
               </div>
               <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.86)', lineHeight: 1.55 }}>
-                Mon – Sat · 11:00–20:00 (UTC+8)
+                Monday to Saturday
                 <br />
-                48h complaint acknowledgement
+                11:00–20:00 HKT (08:30–17:30 IST)
+                <br />
+                Ack: 48h · Redressal: 1 month
               </div>
             </div>
           </div>
@@ -142,9 +144,9 @@ export const ContactPage: React.FC = () => {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-            gap: 20,
-            marginBottom: 36,
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))',
+            gap: 18,
+            marginBottom: 32,
           }}
         >
           {/* Instagram Card */}
@@ -152,10 +154,10 @@ export const ContactPage: React.FC = () => {
             <div
               style={{
                 background: '#FFFFFF',
-                borderRadius: 16,
+                borderRadius: 4,
                 padding: '26px 24px',
-                boxShadow: '0 4px 18px rgba(40, 26, 57, 0.06)',
-                border: '1px solid rgba(40, 26, 57, 0.06)',
+                boxShadow: '0 4px 18px rgba(20, 20, 19, 0.06)',
+                border: '1px solid rgba(20, 20, 19, 0.06)',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -167,9 +169,9 @@ export const ContactPage: React.FC = () => {
                   style={{
                     width: 44,
                     height: 44,
-                    borderRadius: 12,
-                    background: '#F4EFFA',
-                    color: '#281A39',
+                    borderRadius: 4,
+                    background: '#ECEAE4',
+                    color: '#141413',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -178,13 +180,13 @@ export const ContactPage: React.FC = () => {
                 >
                   <Instagram size={22} />
                 </div>
-                <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 6px', color: '#281A39' }}>
+                <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 6px', color: '#141413' }}>
                   Instagram
                 </h2>
-                <p style={{ fontSize: 17, fontWeight: 700, color: '#281A39', margin: '0 0 8px' }}>
+                <p style={{ fontSize: 17, fontWeight: 700, color: '#141413', margin: '0 0 8px' }}>
                   @{INSTAGRAM_HANDLE}
                 </p>
-                <p style={{ fontSize: 14.5, color: '#5C5168', lineHeight: 1.55, margin: '0 0 18px' }}>
+                <p style={{ fontSize: 14.5, color: '#575550', lineHeight: 1.55, margin: '0 0 18px' }}>
                   {t(
                     'Follow and DM us for product demos, restock alerts, and quick pre-order assistance.',
                     '追蹤並私訊 @cryptivabits 獲取產品示範、補貨通知與快速客服支援。',
@@ -212,9 +214,9 @@ export const ContactPage: React.FC = () => {
                     gap: 6,
                     padding: '10px 14px',
                     borderRadius: 999,
-                    border: '1px solid #D5D1DC',
+                    border: '1px solid #D8D5CD',
                     background: '#FFFFFF',
-                    color: '#281A39',
+                    color: '#141413',
                     fontSize: 13.5,
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -232,10 +234,10 @@ export const ContactPage: React.FC = () => {
             <div
               style={{
                 background: '#FFFFFF',
-                borderRadius: 16,
+                borderRadius: 4,
                 padding: '26px 24px',
-                boxShadow: '0 4px 18px rgba(40, 26, 57, 0.06)',
-                border: '1px solid rgba(40, 26, 57, 0.06)',
+                boxShadow: '0 4px 18px rgba(20, 20, 19, 0.06)',
+                border: '1px solid rgba(20, 20, 19, 0.06)',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -247,9 +249,9 @@ export const ContactPage: React.FC = () => {
                   style={{
                     width: 44,
                     height: 44,
-                    borderRadius: 12,
-                    background: '#F4EFFA',
-                    color: '#281A39',
+                    borderRadius: 4,
+                    background: '#ECEAE4',
+                    color: '#141413',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -258,13 +260,13 @@ export const ContactPage: React.FC = () => {
                 >
                   <Phone size={22} />
                 </div>
-                <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 6px', color: '#281A39' }}>
+                <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 6px', color: '#141413' }}>
                   {t('Phone & WhatsApp', '電話與 WhatsApp')}
                 </h2>
-                <p style={{ fontSize: 17, fontWeight: 700, color: '#281A39', margin: '0 0 8px' }}>
+                <p style={{ fontSize: 17, fontWeight: 700, color: '#141413', margin: '0 0 8px' }}>
                   {PHONE_DISPLAY}
                 </p>
-                <p style={{ fontSize: 14.5, color: '#5C5168', lineHeight: 1.55, margin: '0 0 18px' }}>
+                <p style={{ fontSize: 14.5, color: '#575550', lineHeight: 1.55, margin: '0 0 18px' }}>
                   {t(
                     'Call directly or message us on WhatsApp for order tracking, SIM guidance, or urgent delivery inquiries.',
                     '可直接撥打電話或傳送 WhatsApp 訊息查詢訂單、SIM 卡設定或配送協助。',
@@ -300,9 +302,9 @@ export const ContactPage: React.FC = () => {
                     gap: 6,
                     padding: '10px 14px',
                     borderRadius: 999,
-                    border: '1px solid #D5D1DC',
+                    border: '1px solid #D8D5CD',
                     background: '#FFFFFF',
-                    color: '#281A39',
+                    color: '#141413',
                     fontSize: 13.5,
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -320,10 +322,10 @@ export const ContactPage: React.FC = () => {
             <div
               style={{
                 background: '#FFFFFF',
-                borderRadius: 16,
+                borderRadius: 4,
                 padding: '26px 24px',
-                boxShadow: '0 4px 18px rgba(40, 26, 57, 0.06)',
-                border: '1px solid rgba(40, 26, 57, 0.06)',
+                boxShadow: '0 4px 18px rgba(20, 20, 19, 0.06)',
+                border: '1px solid rgba(20, 20, 19, 0.06)',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -335,9 +337,9 @@ export const ContactPage: React.FC = () => {
                   style={{
                     width: 44,
                     height: 44,
-                    borderRadius: 12,
-                    background: '#F4EFFA',
-                    color: '#281A39',
+                    borderRadius: 4,
+                    background: '#ECEAE4',
+                    color: '#141413',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -346,13 +348,13 @@ export const ContactPage: React.FC = () => {
                 >
                   <Mail size={22} />
                 </div>
-                <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 6px', color: '#281A39' }}>
+                <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 6px', color: '#141413' }}>
                   {t('Email Support', '電子郵件支援')}
                 </h2>
-                <p style={{ fontSize: 16.5, fontWeight: 700, color: '#281A39', margin: '0 0 8px', wordBreak: 'break-all' }}>
+                <p style={{ fontSize: 16.5, fontWeight: 700, color: '#141413', margin: '0 0 8px', wordBreak: 'break-all' }}>
                   {SUPPORT_EMAIL}
                 </p>
-                <p style={{ fontSize: 14.5, color: '#5C5168', lineHeight: 1.55, margin: '0 0 18px' }}>
+                <p style={{ fontSize: 14.5, color: '#575550', lineHeight: 1.55, margin: '0 0 18px' }}>
                   {t(
                     'Official channel for order cancellations, return authorisations, damaged parcel photos, and grievance requests.',
                     '辦理訂單取消、退貨授權、貨損回報與正式客訴申訴之官方電子郵件信箱。',
@@ -378,9 +380,9 @@ export const ContactPage: React.FC = () => {
                     gap: 6,
                     padding: '10px 14px',
                     borderRadius: 999,
-                    border: '1px solid #D5D1DC',
+                    border: '1px solid #D8D5CD',
                     background: '#FFFFFF',
-                    color: '#281A39',
+                    color: '#141413',
                     fontSize: 13.5,
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -398,8 +400,8 @@ export const ContactPage: React.FC = () => {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: 28,
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
+            gap: 24,
             alignItems: 'start',
           }}
         >
@@ -407,19 +409,19 @@ export const ContactPage: React.FC = () => {
           <div
             style={{
               background: '#FFFFFF',
-              borderRadius: 18,
-              padding: '32px 28px',
-              boxShadow: '0 4px 20px rgba(40, 26, 57, 0.06)',
-              border: '1px solid rgba(40, 26, 57, 0.06)',
+              borderRadius: 4,
+              padding: 'clamp(22px, 3.5vw, 32px) clamp(18px, 3vw, 28px)',
+              boxShadow: '0 4px 20px rgba(20, 20, 19, 0.06)',
+              border: '1px solid rgba(20, 20, 19, 0.06)',
             }}
           >
             {ticketId ? (
               <div style={{ textAlign: 'center', padding: '24px 8px' }}>
                 <CheckCircle2 size={52} color="#19703B" style={{ margin: '0 auto 14px' }} />
-                <h2 style={{ fontSize: 24, fontWeight: 700, margin: '0 0 8px', color: '#281A39' }}>
+                <h2 style={{ fontSize: 24, fontWeight: 700, margin: '0 0 8px', color: '#141413' }}>
                   {t('Support Ticket Created', '客服工單已建立')}
                 </h2>
-                <p style={{ color: '#5C5168', margin: '0 0 18px', fontSize: 15, lineHeight: 1.6 }}>
+                <p style={{ color: '#575550', margin: '0 0 18px', fontSize: 15, lineHeight: 1.6 }}>
                   {t(
                     'Save your reference number below. Keep this ID handy when following up via WhatsApp, Instagram DM, or email.',
                     '請保留以下工單追蹤編號，日後透過 WhatsApp、Instagram 或電郵查詢時可提供給我們。',
@@ -430,12 +432,12 @@ export const ContactPage: React.FC = () => {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 10,
-                    background: '#F3EFF8',
+                    background: '#ECEAE4',
                     padding: '10px 18px',
-                    borderRadius: 10,
+                    borderRadius: 4,
                     fontWeight: 700,
                     fontSize: 18,
-                    color: '#281A39',
+                    color: '#141413',
                     marginBottom: 22,
                   }}
                 >
@@ -445,7 +447,7 @@ export const ContactPage: React.FC = () => {
                     onClick={() => handleCopy('ticket', ticketId)}
                     style={{
                       background: '#FFFFFF',
-                      border: '1px solid #D5D1DC',
+                      border: '1px solid #D8D5CD',
                       borderRadius: 6,
                       padding: '4px 8px',
                       cursor: 'pointer',
@@ -477,10 +479,10 @@ export const ContactPage: React.FC = () => {
               </div>
             ) : (
               <>
-                <h2 style={{ fontSize: 24, fontWeight: 700, margin: '0 0 8px', color: '#281A39' }}>
+                <h2 style={{ fontSize: 24, fontWeight: 700, margin: '0 0 8px', color: '#141413' }}>
                   {t('Send Us a Message', '傳送線上支援訊息')}
                 </h2>
-                <p style={{ margin: '0 0 22px', fontSize: 14.5, color: '#5C5168' }}>
+                <p style={{ margin: '0 0 22px', fontSize: 14.5, color: '#575550' }}>
                   {t(
                     'Receive an instant ticket reference number. Include your Order number if asking about shipping, cancellation, or returns.',
                     '送出後可立即取得工單追蹤編號。如屬訂單問題，請附上訂單編號。',
@@ -500,7 +502,7 @@ export const ContactPage: React.FC = () => {
                         height: 42,
                         padding: '0 12px',
                         borderRadius: 8,
-                        border: '1px solid #C3BFC7',
+                        border: '1px solid #C6C2B8',
                         background: '#FFFFFF',
                         fontSize: 14.5,
                       }}
@@ -529,7 +531,7 @@ export const ContactPage: React.FC = () => {
                           height: 42,
                           padding: '0 12px',
                           borderRadius: 8,
-                          border: '1px solid #C3BFC7',
+                          border: '1px solid #C6C2B8',
                           fontSize: 14.5,
                         }}
                       />
@@ -549,7 +551,7 @@ export const ContactPage: React.FC = () => {
                           height: 42,
                           padding: '0 12px',
                           borderRadius: 8,
-                          border: '1px solid #C3BFC7',
+                          border: '1px solid #C6C2B8',
                           fontSize: 14.5,
                         }}
                       />
@@ -571,7 +573,7 @@ export const ContactPage: React.FC = () => {
                           height: 42,
                           padding: '0 12px',
                           borderRadius: 8,
-                          border: '1px solid #C3BFC7',
+                          border: '1px solid #C6C2B8',
                           fontSize: 14.5,
                         }}
                       />
@@ -590,7 +592,7 @@ export const ContactPage: React.FC = () => {
                           height: 42,
                           padding: '0 12px',
                           borderRadius: 8,
-                          border: '1px solid #C3BFC7',
+                          border: '1px solid #C6C2B8',
                           fontSize: 14.5,
                         }}
                       />
@@ -602,7 +604,7 @@ export const ContactPage: React.FC = () => {
                       <label style={{ fontSize: 13.5, fontWeight: 600 }}>
                         {t('Message / Issue Summary', '詳細內容')} *
                       </label>
-                      <span style={{ fontSize: 12, color: '#8F8898' }}>{message.length} / 1500</span>
+                      <span style={{ fontSize: 12, color: '#72706B' }}>{message.length} / 1500</span>
                     </div>
                     <textarea
                       required
@@ -615,7 +617,7 @@ export const ContactPage: React.FC = () => {
                         width: '100%',
                         padding: 12,
                         borderRadius: 8,
-                        border: '1px solid #C3BFC7',
+                        border: '1px solid #C6C2B8',
                         fontSize: 14.5,
                         resize: 'vertical',
                       }}
@@ -636,13 +638,13 @@ export const ContactPage: React.FC = () => {
             <div
               style={{
                 background: '#FFFFFF',
-                borderRadius: 18,
+                borderRadius: 4,
                 padding: '28px 26px',
-                boxShadow: '0 4px 20px rgba(40, 26, 57, 0.06)',
-                border: '1px solid rgba(40, 26, 57, 0.06)',
+                boxShadow: '0 4px 20px rgba(20, 20, 19, 0.06)',
+                border: '1px solid rgba(20, 20, 19, 0.06)',
               }}
             >
-              <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 14px', color: '#281A39' }}>
+              <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 14px', color: '#141413' }}>
                 {t('Self-Service Quick Links', '自助排查與常見指南')}
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -650,25 +652,41 @@ export const ContactPage: React.FC = () => {
                   to="/faq"
                   style={{
                     padding: '12px 14px',
-                    borderRadius: 10,
-                    background: '#F8F6FB',
-                    color: '#281A39',
+                    borderRadius: 4,
+                    background: '#F4F3EF',
+                    color: '#141413',
                     fontWeight: 600,
                     fontSize: 14.5,
                     display: 'flex',
                     justifyContent: 'space-between',
                   }}
                 >
-                  <span>Browse All 49 FAQs</span>
+                  <span>Browse All FAQs</span>
+                  <span>→</span>
+                </Link>
+                <Link
+                  to="/ai-plan-policy"
+                  style={{
+                    padding: '12px 14px',
+                    borderRadius: 4,
+                    background: '#F4F3EF',
+                    color: '#141413',
+                    fontWeight: 600,
+                    fontSize: 14.5,
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <span>AI Plan &amp; Acceptable Use</span>
                   <span>→</span>
                 </Link>
                 <Link
                   to="/s/f/why-can-t-my-7-cal"
                   style={{
                     padding: '12px 14px',
-                    borderRadius: 10,
-                    background: '#F8F6FB',
-                    color: '#281A39',
+                    borderRadius: 4,
+                    background: '#F4F3EF',
+                    color: '#141413',
                     fontWeight: 600,
                     fontSize: 14.5,
                     display: 'flex',
@@ -682,9 +700,9 @@ export const ContactPage: React.FC = () => {
                   to="/shipping-policy"
                   style={{
                     padding: '12px 14px',
-                    borderRadius: 10,
-                    background: '#F8F6FB',
-                    color: '#281A39',
+                    borderRadius: 4,
+                    background: '#F4F3EF',
+                    color: '#141413',
                     fontWeight: 600,
                     fontSize: 14.5,
                     display: 'flex',
@@ -698,9 +716,9 @@ export const ContactPage: React.FC = () => {
                   to="/return-refund-warranty-policy"
                   style={{
                     padding: '12px 14px',
-                    borderRadius: 10,
-                    background: '#F8F6FB',
-                    color: '#281A39',
+                    borderRadius: 4,
+                    background: '#F4F3EF',
+                    color: '#141413',
                     fontWeight: 600,
                     fontSize: 14.5,
                     display: 'flex',
@@ -711,19 +729,19 @@ export const ContactPage: React.FC = () => {
                   <span>→</span>
                 </Link>
                 <Link
-                  to="/terms-and-conditions#section-19"
+                  to="/terms-and-conditions#section-12"
                   style={{
                     padding: '12px 14px',
-                    borderRadius: 10,
-                    background: '#F8F6FB',
-                    color: '#281A39',
+                    borderRadius: 4,
+                    background: '#F4F3EF',
+                    color: '#141413',
                     fontWeight: 600,
                     fontSize: 14.5,
                     display: 'flex',
                     justifyContent: 'space-between',
                   }}
                 >
-                  <span>Terms §19: Complaints &amp; Redressal</span>
+                  <span>Terms §12: Complaints &amp; Governing Law</span>
                   <span>→</span>
                 </Link>
               </div>
@@ -732,24 +750,32 @@ export const ContactPage: React.FC = () => {
             <div
               style={{
                 background: '#FFFFFF',
-                borderRadius: 18,
+                borderRadius: 4,
                 padding: '26px',
-                boxShadow: '0 4px 20px rgba(40, 26, 57, 0.06)',
-                border: '1px solid rgba(40, 26, 57, 0.06)',
+                boxShadow: '0 4px 20px rgba(20, 20, 19, 0.06)',
+                border: '1px solid rgba(20, 20, 19, 0.06)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-                <ShieldCheck size={20} color="#281A39" />
-                <h2 style={{ fontSize: 19, fontWeight: 700, margin: 0, color: '#281A39' }}>
+                <ShieldCheck size={20} color="#141413" />
+                <h2 style={{ fontSize: 19, fontWeight: 700, margin: 0, color: '#141413' }}>
                   {t('Official Contact & Disclosures', '官方聯絡資訊與聲明')}
                 </h2>
               </div>
-              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14.5, color: '#463A55', lineHeight: 1.7 }}>
-                <li><strong>Store / Trade Name:</strong> Cryptiva / Cryptiva Bits</li>
+              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14.5, color: '#3A3935', lineHeight: 1.7 }}>
+                <li><strong>Legal seller:</strong> Cryptiva</li>
+                <li><strong>Website:</strong> <a href="https://cryptiva.in/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', fontWeight: 600 }}>https://cryptiva.in/</a></li>
+                <li><strong>Business location:</strong> Gurgaon, Haryana, India</li>
+                <li><strong>Branch locations:</strong> [addresses of all branches or confirm none]</li>
+                <li><strong>Customer care:</strong> <a href={`mailto:${SUPPORT_EMAIL}`} style={{ textDecoration: 'underline', fontWeight: 600 }}>{SUPPORT_EMAIL}</a></li>
                 <li><strong>Instagram:</strong> <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', fontWeight: 600 }}>@{INSTAGRAM_HANDLE}</a></li>
                 <li><strong>Phone / WhatsApp:</strong> <a href={PHONE_TEL} style={{ textDecoration: 'underline', fontWeight: 600 }}>{PHONE_DISPLAY}</a></li>
-                <li><strong>Email:</strong> <a href={`mailto:${SUPPORT_EMAIL}`} style={{ textDecoration: 'underline', fontWeight: 600 }}>{SUPPORT_EMAIL}</a></li>
-                <li><strong>Complaint Handling:</strong> Acknowledged within 48 hours and redressed within 30 days in accordance with Section 19.3 of our Terms &amp; Conditions.</li>
+                <li><strong>Support hours:</strong> Monday to Saturday, 11:00–20:00 HKT (08:30–17:30 IST)</li>
+                <li><strong>Business registrations and importer details:</strong> [applicable details]</li>
+                <li><strong>Nodal officer:</strong> For further correspondence with the nodal officer, email <a href="mailto:premiumtgsa@gmail.com" style={{ textDecoration: 'underline', fontWeight: 600 }}>premiumtgsa@gmail.com</a>.</li>
+                <li><strong>Grievance officer:</strong> [Full name and designation] • [direct email, phone and address]. File a complaint by email or through customer care.</li>
+                <li><strong>Return collection:</strong> Contact Cryptiva before sending anything back. We arrange courier pickup for approved returns and provide collection instructions privately. Please do not send parcels to our registered office or the sender address on your package unless we direct you to do so. If pickup is unavailable, we will arrange another return method with you.</li>
+                <li><strong>How we handle complaints:</strong> We acknowledge receipt within 48 hours and redress complaints within one month of receipt. We assess the order records, ask only for relevant additional information and explain the outcome in writing. You may request review by the grievance officer. An optional replacement wait does not extend the complaint deadline. You remain free to approach a competent authority.</li>
               </ul>
             </div>
           </div>
