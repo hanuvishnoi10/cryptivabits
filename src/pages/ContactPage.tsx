@@ -7,7 +7,6 @@ import {
   Copy,
   ExternalLink,
   Instagram,
-  Mail,
   MessageCircle,
   Phone,
   Send,
@@ -21,7 +20,6 @@ const INSTAGRAM_URL = 'https://www.instagram.com/cryptivabits/';
 const PHONE_DISPLAY = '+63 948 146 6045';
 const PHONE_TEL = 'tel:+639481466045';
 const WHATSAPP_URL = 'https://wa.me/639481466045';
-const SUPPORT_EMAIL = 'support@cryptivabits.com';
 
 const INQUIRY_TOPICS = [
   'Order Status / Tracking',
@@ -140,8 +138,8 @@ export const ContactPage: React.FC = () => {
               </h1>
               <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.6, color: 'rgba(244, 243, 239, 0.88)' }}>
                 {t(
-                  'Reach us directly via Instagram, phone, WhatsApp, email, or submit a tracked support ticket below. We acknowledge complaints within 48 hours.',
-                  '歡迎透過 Instagram、電話、WhatsApp、電郵直接聯絡我們，或在下方提交附帶編號的客服工單。',
+                  'Reach us directly via Instagram, phone, WhatsApp, or submit a tracked support ticket below. We acknowledge complaints within 48 hours.',
+                  '歡迎透過 Instagram、電話、WhatsApp 直接聯絡我們，或在下方提交附帶編號的客服工單。',
                 )}
               </p>
             </div>
@@ -162,7 +160,7 @@ export const ContactPage: React.FC = () => {
               <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.86)', lineHeight: 1.55 }}>
                 Monday to Saturday
                 <br />
-                11:00–20:00 HKT (08:30–17:30 IST)
+                08:30–17:30 IST
                 <br />
                 Ack: 48h · Redressal: 1 month
               </div>
@@ -342,84 +340,6 @@ export const ContactPage: React.FC = () => {
                 >
                   {copiedKey === 'phone' ? <Check size={14} /> : <Copy size={14} />}
                   {copiedKey === 'phone' ? 'Copied' : 'Copy'}
-                </button>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Email & Official Tickets Card */}
-          <ScrollReveal delayMs={140}>
-            <div
-              style={{
-                background: '#FFFFFF',
-                borderRadius: 4,
-                padding: '26px 24px',
-                boxShadow: '0 4px 18px rgba(20, 20, 19, 0.06)',
-                border: '1px solid rgba(20, 20, 19, 0.06)',
-                height: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: 4,
-                    background: '#ECEAE4',
-                    color: '#141413',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: 14,
-                  }}
-                >
-                  <Mail size={22} />
-                </div>
-                <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 6px', color: '#141413' }}>
-                  {t('Email Support', '電子郵件支援')}
-                </h2>
-                <p style={{ fontSize: 16.5, fontWeight: 700, color: '#141413', margin: '0 0 8px', wordBreak: 'break-all' }}>
-                  {SUPPORT_EMAIL}
-                </p>
-                <p style={{ fontSize: 14.5, color: '#575550', lineHeight: 1.55, margin: '0 0 18px' }}>
-                  {t(
-                    'Official channel for order cancellations, return authorisations, damaged parcel photos, and grievance requests.',
-                    '辦理訂單取消、退貨授權、貨損回報與正式客訴申訴之官方電子郵件信箱。',
-                  )}
-                </p>
-              </div>
-
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                <a
-                  href={`mailto:${SUPPORT_EMAIL}`}
-                  className="cb-btn-primary"
-                  style={{ padding: '10px 16px', fontSize: 14, gap: 6 }}
-                >
-                  <Mail size={15} />
-                  <span>{t('Send Email', '寄送電郵')}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => handleCopy('email', SUPPORT_EMAIL)}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    padding: '10px 14px',
-                    borderRadius: 999,
-                    border: '1px solid #D8D5CD',
-                    background: '#FFFFFF',
-                    color: '#141413',
-                    fontSize: 13.5,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {copiedKey === 'email' ? <Check size={14} /> : <Copy size={14} />}
-                  {copiedKey === 'email' ? 'Copied' : 'Copy'}
                 </button>
               </div>
             </div>
@@ -811,17 +731,14 @@ export const ContactPage: React.FC = () => {
               <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14.5, color: '#3A3935', lineHeight: 1.7 }}>
                 <li><strong>Legal seller:</strong> Cryptiva</li>
                 <li><strong>Website:</strong> <a href="https://cryptiva.in/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', fontWeight: 600 }}>https://cryptiva.in/</a></li>
-                <li><strong>Business location:</strong> Gurgaon, Haryana, India</li>
-                <li><strong>Branch locations:</strong> [addresses of all branches or confirm none]</li>
-                <li><strong>Customer care:</strong> <a href={`mailto:${SUPPORT_EMAIL}`} style={{ textDecoration: 'underline', fontWeight: 600 }}>{SUPPORT_EMAIL}</a></li>
+                <li><strong>Business location:</strong> Haryana, India</li>
+                <li><strong>Branch locations:</strong> Chhattisgarh, India</li>
                 <li><strong>Instagram:</strong> <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', fontWeight: 600 }}>@{INSTAGRAM_HANDLE}</a></li>
                 <li><strong>Phone / WhatsApp:</strong> <a href={PHONE_TEL} style={{ textDecoration: 'underline', fontWeight: 600 }}>{PHONE_DISPLAY}</a></li>
-                <li><strong>Support hours:</strong> Monday to Saturday, 11:00–20:00 HKT (08:30–17:30 IST)</li>
+                <li><strong>Support hours:</strong> Monday to Saturday, 08:30–17:30 IST</li>
                 <li><strong>Business registrations and importer details:</strong> [applicable details]</li>
-                <li><strong>Nodal officer:</strong> For further correspondence with the nodal officer, email <a href="mailto:premiumtgsa@gmail.com" style={{ textDecoration: 'underline', fontWeight: 600 }}>premiumtgsa@gmail.com</a>.</li>
-                <li><strong>Grievance officer:</strong> [Full name and designation] • [direct email, phone and address]. File a complaint by email or through customer care.</li>
                 <li><strong>Return collection:</strong> Contact Cryptiva before sending anything back. We arrange courier pickup for approved returns and provide collection instructions privately. Please do not send parcels to our registered office or the sender address on your package unless we direct you to do so. If pickup is unavailable, we will arrange another return method with you.</li>
-                <li><strong>How we handle complaints:</strong> We acknowledge receipt within 48 hours and redress complaints within one month of receipt. We assess the order records, ask only for relevant additional information and explain the outcome in writing. You may request review by the grievance officer. An optional replacement wait does not extend the complaint deadline. You remain free to approach a competent authority.</li>
+                <li><strong>How we handle complaints:</strong> We acknowledge receipt within 48 hours and redress complaints within one month of receipt. We assess the order records, ask only for relevant additional information and explain the outcome in writing. An optional replacement wait does not extend the complaint deadline. You remain free to approach a competent authority.</li>
               </ul>
             </div>
           </div>

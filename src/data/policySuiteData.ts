@@ -37,7 +37,7 @@ export const IMPORTANT_NOTICE_BLOCKS: DocBlock[] = [
     kind: 'p',
     text: 'Cryptiva does not offer a commercial warranty on custom orders. Your legal rights remain unchanged, including the right to seek a remedy for a defective item, a deficient service or an order that differs from what we advertised.',
   },
-  { kind: 'blockquote', text: 'Cryptiva | cryptiva.in · Email: support@cryptivabits.com · Phone / WhatsApp: +63 948 146 6045' },
+  { kind: 'blockquote', text: 'Cryptiva | cryptiva.in · Phone / WhatsApp: +63 948 146 6045' },
   {
     kind: 'p',
     text: 'See also: [Terms and Conditions](/terms-and-conditions), [Shipping, Fulfilment and Cancellation](/shipping-policy), [Returns, Refunds and Exchanges](/return-refund-warranty-policy), [AI Plan and Acceptable Use](/ai-plan-policy), [Privacy and Cookies](/privacy-policy), and [Contact and Complaints](/contact).',
@@ -84,7 +84,7 @@ export const SHIPPING_BLOCKS: DocBlock[] = [
     kind: 'p',
     text: 'If incorrect details or missed delivery require another attempt, we may offer redelivery at a pre-agreed actual cost. For seller or courier errors we arrange resolution without an extra charge. For a missing parcel, contact customer care. We check carrier evidence and your account of events before deciding the claim. A tracking scan alone does not decide a dispute.',
   },
-  { kind: 'blockquote', text: 'Cryptiva | cryptiva.in · Email: support@cryptivabits.com · Phone / WhatsApp: +63 948 146 6045' },
+  { kind: 'blockquote', text: 'Cryptiva | cryptiva.in · Phone / WhatsApp: +63 948 146 6045' },
 ];
 
 export const RETURN_POLICY_BLOCKS: DocBlock[] = [
@@ -158,7 +158,7 @@ export const RETURN_POLICY_BLOCKS: DocBlock[] = [
     kind: 'p',
     text: 'This policy does not reduce any promise made when you placed an earlier order.',
   },
-  { kind: 'blockquote', text: 'Cryptiva | cryptiva.in · Email: support@cryptivabits.com · Phone / WhatsApp: +63 948 146 6045' },
+  { kind: 'blockquote', text: 'Cryptiva | cryptiva.in · Phone / WhatsApp: +63 948 146 6045' },
 ];
 
 export const AI_PLAN_POLICY_BLOCKS: DocBlock[] = [
@@ -192,14 +192,14 @@ export const AI_PLAN_POLICY_BLOCKS: DocBlock[] = [
     kind: 'p',
     text: 'We may cancel the corresponding entitlement after a full bundle refund. We explain any change to access before a partial settlement. Using a plan does not waive rights concerning a different or defective product. Successfully redeemed and working digital services are ineligible for discretionary change-of-mind refunds. For calculator-only returns you may keep the working service at the separately agreed price. See [section 7 of Returns, refunds and exchanges](/return-refund-warranty-policy#section-7). Failed activation or nonconforming service remains eligible for applicable remedies.',
   },
-  { kind: 'blockquote', text: 'Cryptiva | cryptiva.in · Email: support@cryptivabits.com · Phone / WhatsApp: +63 948 146 6045' },
+  { kind: 'blockquote', text: 'Cryptiva | cryptiva.in · Phone / WhatsApp: +63 948 146 6045' },
 ];
 
 export const PRIVACY_BLOCKS: DocBlock[] = [
   { kind: 'h1', text: 'Privacy and cookies' },
   {
     kind: 'p',
-    text: 'Cryptiva operates cryptiva.in. Email support@cryptivabits.com with privacy questions. The AI provider’s separate notice is available at [URL].',
+    text: 'Cryptiva operates cryptiva.in. Contact us via WhatsApp (+63 948 146 6045) or Instagram (@cryptivabits) with privacy questions. The AI provider’s separate notice is available at [URL].',
   },
   { kind: 'h2', text: 'What we collect and why' },
   {
@@ -224,7 +224,7 @@ export const PRIVACY_BLOCKS: DocBlock[] = [
   { kind: 'h2', text: 'Requests and minors' },
   {
     kind: 'p',
-    text: 'Contact us to request access, correction, erasure, consent withdrawal or grievance review. We verify identity proportionately and explain any lawful retention. Adults place orders. Before a minor uses the service, [verified eligibility, age checks and parental permission process]. Report a child’s unintended disclosure through support@cryptivabits.com.',
+    text: 'Contact us to request access, correction, erasure, consent withdrawal or grievance review. We verify identity proportionately and explain any lawful retention. Adults place orders. Before a minor uses the service, [verified eligibility, age checks and parental permission process]. Report a child’s unintended disclosure via WhatsApp (+63 948 146 6045) or Instagram (@cryptivabits).',
   },
-  { kind: 'blockquote', text: 'Cryptiva | cryptiva.in · Email: support@cryptivabits.com · Phone / WhatsApp: +63 948 146 6045' },
+  { kind: 'blockquote', text: 'Cryptiva | cryptiva.in · Phone / WhatsApp: +63 948 146 6045' },
 ];

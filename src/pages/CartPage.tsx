@@ -599,7 +599,7 @@ export const CartPage: React.FC = () => {
                         required
                         value={pincode}
                         onChange={(e) => setPincode(e.target.value)}
-                        placeholder="e.g. 122001"
+                        placeholder="e.g. 110001"
                         style={inputStyle}
                       />
                     </div>

@@ -1127,11 +1127,11 @@ export const TERMS_BLOCKS: DocBlock[] = [
   },
   {
     "kind": "p",
-    "text": "Business location: Gurgaon, Haryana, India"
+    "text": "Business location: Haryana, India"
   },
   {
     "kind": "p",
-    "text": "Email: support@cryptivabits.com"
+    "text": "Branch location: Chhattisgarh, India"
   },
   {
     "kind": "p",
@@ -1139,11 +1139,7 @@ export const TERMS_BLOCKS: DocBlock[] = [
   },
   {
     "kind": "p",
-    "text": "Nodal officer correspondence: premiumtgsa@gmail.com"
-  },
-  {
-    "kind": "p",
-    "text": "Contact customer care or the grievance officer listed on our Contact and complaints page. We acknowledge complaints within 48 hours and redress them within one month of receipt. You may approach a competent consumer commission, court or other lawful authority without completing internal review."
+    "text": "Contact customer care via phone, WhatsApp, or Instagram. We acknowledge complaints within 48 hours and redress them within one month of receipt. You may approach a competent consumer commission, court or other lawful authority without completing internal review."
   },
   {
     "kind": "p",
@@ -1155,7 +1151,7 @@ export const TERMS_BLOCKS: DocBlock[] = [
   },
   {
     "kind": "p",
-    "text": "For an order, contact customer care using the email or phone number above. Support hours are Monday to Saturday, 11:00 to 20:00 Hong Kong time, equivalent to 08:30 to 17:30 India time. You may send an email outside staffed hours. Nodal correspondence has a separate address. Do not send the same sensitive information to multiple contacts simply to obtain a reference."
+    "text": "For an order, contact customer care using the phone number or WhatsApp above. Support hours are Monday to Saturday, 08:30 to 17:30 IST. Do not send the same sensitive information to multiple contacts simply to obtain a reference."
   },
   {
     "kind": "h3",
@@ -1179,7 +1175,7 @@ export const TERMS_BLOCKS: DocBlock[] = [
   },
   {
     "kind": "p",
-    "text": "If a finding appears mistaken, explain what was missed and identify the related correspondence. You may request review by the grievance officer. Where a refusal concerns a product condition or an activation record, we explain the relevant result so you can correct inaccuracies. We will not treat a request for a second look as authority for an additional charge."
+    "text": "If a finding appears mistaken, explain what was missed and identify the related correspondence. You may request a review through customer care. Where a refusal concerns a product condition or an activation record, we explain the relevant result so you can correct inaccuracies. We will not treat a request for a second look as authority for an additional charge."
   },
   {
     "kind": "h3",
@@ -1919,18 +1915,10 @@ export const TERMS_BLOCKS: DocBlock[] = [
   },
   {
     "kind": "p",
-    "text": "Cryptiva • Gurgaon, Haryana, India"
-  },
-  {
-    "kind": "p",
-    "text": "Email: support@cryptivabits.com"
+    "text": "Cryptiva • Haryana, India • Branch: Chhattisgarh, India"
   },
   {
     "kind": "p",
     "text": "Phone or WhatsApp: +63 948 146 6045"
-  },
-  {
-    "kind": "p",
-    "text": "Nodal officer correspondence: premiumtgsa@gmail.com"
   }
 ];

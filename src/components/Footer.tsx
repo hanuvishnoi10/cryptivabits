@@ -90,9 +90,9 @@ export const Footer: React.FC = () => {
               >
                 {t('WhatsApp Chat: +63 948 146 6045', 'WhatsApp 客服：+63 948 146 6045', 'WhatsApp Chat: +63 948 146 6045')}
               </a>
-              <a href="mailto:support@cryptivabits.com">
-                {t('Email: support@cryptivabits.com · 11:00–20:00 HKT', '電郵：support@cryptivabits.com · 11:00–20:00 HKT')}
-              </a>
+              <span style={{ fontSize: 13.5, opacity: 0.85 }}>
+                {t('Support Hours: Mon–Sat · 08:30–17:30 IST', '服務時間：週一至週六 · 08:30–17:30 IST', 'Oras ng Suporta: Lun–Sab · 08:30–17:30 IST')}
+              </span>
             </div>
           </div>
         </div>

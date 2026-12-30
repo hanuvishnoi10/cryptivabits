@@ -27,8 +27,8 @@ const FIL_MAP: Record<string, string> = {
   'Return, Refund & Warranty': 'Pagbabalik, Refund at Warranty',
   Support: 'Suporta',
   'WhatsApp Chat: +63 948 146 6045': 'WhatsApp Chat: +63 948 146 6045',
-  'Email: support@cryptivabits.com · 11:00–20:00 HKT':
-    'Email: support@cryptivabits.com · 11:00–20:00 HKT',
+  'Support Hours: Mon–Sat · 08:30–17:30 IST':
+    'Support Hours: Mon–Sat · 08:30–17:30 IST',
   'The 1st AI calculator with camera since 2025':
     'Ang unang AI calculator na may camera mula 2025',
   'All rights reserved.': 'Nakalaan ang lahat ng karapatan.',

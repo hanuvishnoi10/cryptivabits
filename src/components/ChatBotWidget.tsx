@@ -43,7 +43,7 @@ export const ChatBotWidget: React.FC = () => {
     const key = clean.toLowerCase();
     const matched =
       Object.entries(BOT_REPLIES).find(([k]) => key.includes(k.replace('?', '')))?.[1] ||
-      `Thanks for reaching out about "${clean}"! Message us on WhatsApp (+63 948 146 6045), Instagram (@cryptivabits), or support@cryptivabits.com for fast assistance.`;
+      `Thanks for reaching out about "${clean}"! Message us on WhatsApp (+63 948 146 6045) or Instagram (@cryptivabits) for fast assistance.`;
 
     setMessages((prev) => [
       ...prev,

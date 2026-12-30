@@ -514,32 +514,6 @@ export const FAQ_QUESTIONS: FaqQuestion[] = [
       {
         "type": "p",
         "runs": []
-      },
-      {
-        "type": "p",
-        "runs": [
-          {
-            "text": "You can also contact us by email at ",
-            "bold": false,
-            "italic": false,
-            "underline": false,
-            "link": null
-          },
-          {
-            "text": "support@cryptivabits.com",
-            "bold": false,
-            "italic": false,
-            "underline": false,
-            "link": "mailto:support@cryptivabits.com"
-          },
-          {
-            "text": ".",
-            "bold": false,
-            "italic": false,
-            "underline": false,
-            "link": null
-          }
-        ]
       }
     ]
   },
