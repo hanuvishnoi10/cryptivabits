@@ -10,6 +10,8 @@ import {
   RefreshCw,
   Search,
   ShieldCheck,
+  Tag,
+  Trash2,
   Users,
   XCircle,
 } from 'lucide-react';
@@ -56,6 +58,8 @@ interface AdminOrder {
   currency: string;
   displayCurrency: string;
   displaySubtotal: number;
+  couponCode?: string | null;
+  discountInr?: number;
   items: AdminOrderItem[];
   customer: AdminCustomer;
   failureReason: string | null;
@@ -76,6 +80,18 @@ interface AdminTicket {
   createdAt: string;
 }
 
+interface AdminCoupon {
+  id: string;
+  code: string;
+  discountType: 'percent' | 'fixed';
+  discountValue: number;
+  minOrderInr: number;
+  maxUses: number | null;
+  usedCount: number;
+  active: boolean;
+  createdAt: string;
+}
+
 interface DashboardData {
   storageMode?: 'postgres' | 'local-file';
   stats: {
@@ -84,12 +100,14 @@ interface DashboardData {
     verifiedOrders: number;
     pendingOrFailed: number;
     totalTickets?: number;
+    activeCoupons?: number;
     totalRevenueInr: number;
   };
   users: AdminUser[];
   orders: AdminOrder[];
   verifiedOrders: AdminOrder[];
   tickets?: AdminTicket[];
+  coupons?: AdminCoupon[];
 }
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
@@ -127,9 +145,82 @@ export const AdminPage: React.FC = () => {
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
-  const [tab, setTab] = useState<'verified' | 'checkouts' | 'users' | 'tickets'>('verified');
+  const [tab, setTab] = useState<'verified' | 'checkouts' | 'users' | 'tickets' | 'coupons'>('verified');
   const [query, setQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  // Coupon form state
+  const [newCode, setNewCode] = useState('');
+  const [newType, setNewType] = useState<'percent' | 'fixed'>('percent');
+  const [newValue, setNewValue] = useState('');
+  const [newMinOrder, setNewMinOrder] = useState('');
+  const [newMaxUses, setNewMaxUses] = useState('');
+  const [couponMsg, setCouponMsg] = useState<string | null>(null);
+  const [couponErr, setCouponErr] = useState<string | null>(null);
+  const [creatingCoupon, setCreatingCoupon] = useState(false);
+
+  const handleCreateCoupon = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCouponErr(null);
+    setCouponMsg(null);
+    setCreatingCoupon(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/coupons`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          code: newCode.trim().toUpperCase(),
+          discountType: newType,
+          discountValue: Number(newValue),
+          minOrderInr: newMinOrder ? Number(newMinOrder) : 0,
+          maxUses: newMaxUses ? Number(newMaxUses) : null,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || 'Could not create coupon.');
+      setCouponMsg(`Coupon "${json.coupon.code}" created!`);
+      setNewCode('');
+      setNewValue('');
+      setNewMinOrder('');
+      setNewMaxUses('');
+      await fetchDashboard(token);
+    } catch (err) {
+      setCouponErr(err instanceof Error ? err.message : 'Failed to create coupon.');
+    } finally {
+      setCreatingCoupon(false);
+    }
+  };
+
+  const handleToggleCoupon = async (coupon: AdminCoupon) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/coupons/${coupon.id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ active: !coupon.active }),
+      });
+      if (res.ok) await fetchDashboard(token);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleDeleteCoupon = async (coupon: AdminCoupon) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/coupons/${coupon.id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) await fetchDashboard(token);
+    } catch {
+      // ignore
+    }
+  };
 
   const fetchDashboard = useCallback(
     async (activeToken: string) => {
@@ -555,6 +646,11 @@ export const AdminPage: React.FC = () => {
               value: String(data?.stats.totalTickets ?? data?.tickets?.length ?? 0),
               accent: '#281A39',
             },
+            {
+              label: 'Active Coupons',
+              value: String(data?.stats.activeCoupons ?? 0),
+              accent: '#19703B',
+            },
           ].map((stat) => (
             <div
               key={stat.label}
@@ -591,6 +687,7 @@ export const AdminPage: React.FC = () => {
               { id: 'checkouts' as const, label: `All Checkouts (${data?.stats.totalCheckouts ?? 0})` },
               { id: 'users' as const, label: `User Logins (${data?.stats.totalUsers ?? 0})` },
               { id: 'tickets' as const, label: `Support Messages (${data?.stats.totalTickets ?? data?.tickets?.length ?? 0})` },
+              { id: 'coupons' as const, label: `Coupons (${data?.coupons?.length ?? 0})` },
             ].map((item) => {
               const active = tab === item.id;
               return (
@@ -788,6 +885,11 @@ export const AdminPage: React.FC = () => {
                           <div><strong>Razorpay Order ID:</strong> {order.razorpayOrderId}</div>
                           <div><strong>Razorpay Payment ID:</strong> {order.razorpayPaymentId || '—'}</div>
                           <div><strong>Receipt:</strong> {order.receipt}</div>
+                          {order.couponCode && (
+                            <div style={{ color: '#19703B', marginTop: 4 }}>
+                              <strong>Coupon:</strong> {order.couponCode} (−₹{Number(order.discountInr || 0).toLocaleString('en-IN')})
+                            </div>
+                          )}
                           {order.failureReason && (
                             <div style={{ color: '#991B1B', marginTop: 4 }}>
                               <strong>Failure Reason:</strong> {order.failureReason}
@@ -800,6 +902,221 @@ export const AdminPage: React.FC = () => {
                 );
               })
             )}
+          </div>
+        )}
+
+        {/* Coupons Management View */}
+        {tab === 'coupons' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            {/* Create Coupon Form */}
+            <form
+              onSubmit={handleCreateCoupon}
+              style={{
+                background: '#FFFFFF',
+                borderRadius: 14,
+                padding: '22px 24px',
+                border: '1px solid #EAE6EE',
+                boxShadow: '0 4px 14px rgba(40,26,57,0.04)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
+                <Tag size={18} color="#281A39" />
+                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: '#281A39' }}>
+                  Create New Coupon Code
+                </h2>
+              </div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(160px, 100%), 1fr))',
+                  gap: 12,
+                  alignItems: 'end',
+                }}
+              >
+                <div>
+                  <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 4 }}>
+                    Code *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={newCode}
+                    onChange={(e) => setNewCode(e.target.value.toUpperCase())}
+                    placeholder="e.g. SAVE10"
+                    style={{ width: '100%', height: 38, padding: '0 10px', borderRadius: 6, border: '1px solid #C3BFC7', textTransform: 'uppercase' }}
+                  />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 4 }}>
+                    Discount Type *
+                  </label>
+                  <select
+                    value={newType}
+                    onChange={(e) => setNewType(e.target.value === 'fixed' ? 'fixed' : 'percent')}
+                    style={{ width: '100%', height: 38, padding: '0 10px', borderRadius: 6, border: '1px solid #C3BFC7', background: '#FFFFFF' }}
+                  >
+                    <option value="percent">% Off (Percentage)</option>
+                    <option value="fixed">₹ Off (Flat Amount)</option>
+                  </select>
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 4 }}>
+                    {newType === 'percent' ? 'Percent (1–99) *' : 'Amount (₹) *'}
+                  </label>
+                  <input
+                    type="number"
+                    required
+                    min={1}
+                    max={newType === 'percent' ? 99 : undefined}
+                    step="1"
+                    value={newValue}
+                    onChange={(e) => setNewValue(e.target.value)}
+                    placeholder={newType === 'percent' ? '10' : '500'}
+                    style={{ width: '100%', height: 38, padding: '0 10px', borderRadius: 6, border: '1px solid #C3BFC7' }}
+                  />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 4 }}>
+                    Min Order ₹ (optional)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    step="1"
+                    value={newMinOrder}
+                    onChange={(e) => setNewMinOrder(e.target.value)}
+                    placeholder="0"
+                    style={{ width: '100%', height: 38, padding: '0 10px', borderRadius: 6, border: '1px solid #C3BFC7' }}
+                  />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 4 }}>
+                    Max Uses (optional)
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    step="1"
+                    value={newMaxUses}
+                    onChange={(e) => setNewMaxUses(e.target.value)}
+                    placeholder="Unlimited"
+                    style={{ width: '100%', height: 38, padding: '0 10px', borderRadius: 6, border: '1px solid #C3BFC7' }}
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="cb-btn-primary"
+                  disabled={creatingCoupon}
+                  style={{ height: 38, minWidth: 'auto', padding: '0 16px', fontSize: 13.5 }}
+                >
+                  {creatingCoupon ? 'Creating…' : 'Create Coupon'}
+                </button>
+              </div>
+              {couponErr && (
+                <div style={{ marginTop: 10, color: '#991B1B', fontSize: 13 }}>{couponErr}</div>
+              )}
+              {couponMsg && (
+                <div style={{ marginTop: 10, color: '#19703B', fontSize: 13, fontWeight: 600 }}>{couponMsg}</div>
+              )}
+            </form>
+
+            {/* Coupons List */}
+            <div
+              style={{
+                background: '#FFFFFF',
+                borderRadius: 14,
+                border: '1px solid rgba(40,26,57,0.06)',
+                boxShadow: '0 4px 14px rgba(40,26,57,0.04)',
+                overflowX: 'auto',
+              }}
+            >
+              {!data?.coupons?.length ? (
+                <div style={{ padding: '44px 24px', textAlign: 'center', color: '#5C5168' }}>
+                  No coupon codes created yet. Create one above!
+                </div>
+              ) : (
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+                  <thead>
+                    <tr style={{ background: '#F8F6FB', textAlign: 'left', color: '#281A39' }}>
+                      <th style={{ padding: '12px 16px', fontWeight: 700 }}>Code</th>
+                      <th style={{ padding: '12px 16px', fontWeight: 700 }}>Discount</th>
+                      <th style={{ padding: '12px 16px', fontWeight: 700 }}>Min Order</th>
+                      <th style={{ padding: '12px 16px', fontWeight: 700 }}>Usage</th>
+                      <th style={{ padding: '12px 16px', fontWeight: 700 }}>Status</th>
+                      <th style={{ padding: '12px 16px', fontWeight: 700 }}>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.coupons.map((c) => (
+                      <tr key={c.id} style={{ borderTop: '1px solid #F0EDF4' }}>
+                        <td style={{ padding: '12px 16px', fontWeight: 800, color: '#281A39' }}>
+                          {c.code}
+                        </td>
+                        <td style={{ padding: '12px 16px', fontWeight: 600, color: '#19703B' }}>
+                          {c.discountType === 'percent'
+                            ? `${c.discountValue}% off`
+                            : `₹${c.discountValue.toLocaleString('en-IN')} off`}
+                        </td>
+                        <td style={{ padding: '12px 16px', color: '#5C5168' }}>
+                          {c.minOrderInr > 0 ? `₹${c.minOrderInr.toLocaleString('en-IN')}` : 'None'}
+                        </td>
+                        <td style={{ padding: '12px 16px', color: '#5C5168' }}>
+                          {c.usedCount} / {c.maxUses ?? '∞'}
+                        </td>
+                        <td style={{ padding: '12px 16px' }}>
+                          <span
+                            style={{
+                              padding: '3px 10px',
+                              borderRadius: 999,
+                              fontSize: 12,
+                              fontWeight: 700,
+                              background: c.active ? '#EBF7EE' : '#F3F4F6',
+                              color: c.active ? '#19703B' : '#6B7280',
+                            }}
+                          >
+                            {c.active ? 'Active' : 'Disabled'}
+                          </span>
+                        </td>
+                        <td style={{ padding: '12px 16px', display: 'flex', gap: 8 }}>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleCoupon(c)}
+                            style={{
+                              padding: '5px 10px',
+                              borderRadius: 6,
+                              border: '1px solid #D5D1DC',
+                              background: '#FFFFFF',
+                              fontSize: 12,
+                              fontWeight: 600,
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {c.active ? 'Disable' : 'Enable'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteCoupon(c)}
+                            aria-label={`Delete ${c.code}`}
+                            style={{
+                              padding: '5px 8px',
+                              borderRadius: 6,
+                              border: '1px solid #F5C2C2',
+                              background: '#FDECEC',
+                              color: '#991B1B',
+                              cursor: 'pointer',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                            }}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
           </div>
         )}
 

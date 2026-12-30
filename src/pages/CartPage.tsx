@@ -9,7 +9,9 @@ import {
   Minus,
   Plus,
   ShoppingBag,
+  Tag,
   Trash2,
+  X,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { CURRENCIES, useCurrency } from '../context/CurrencyContext';
@@ -83,6 +85,16 @@ export const CartPage: React.FC = () => {
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [paymentNotice, setPaymentNotice] = useState<string | null>(null);
 
+  const [couponInput, setCouponInput] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    code: string;
+    discountType: 'percent' | 'fixed';
+    discountValue: number;
+    discountInr: number;
+  } | null>(null);
+  const [couponLoading, setCouponLoading] = useState(false);
+  const [couponError, setCouponError] = useState<string | null>(null);
+
   useEffect(() => {
     if (userEmail && !email) {
       setEmail(userEmail);
@@ -90,8 +102,47 @@ export const CartPage: React.FC = () => {
   }, [userEmail, email]);
 
   const chargeCurrency = 'INR';
-  const amountInInr = Math.round(subtotal * CURRENCIES.INR.rate);
+  const baseAmountInr = Math.round(subtotal * CURRENCIES.INR.rate);
+  const discountInr = appliedCoupon
+    ? appliedCoupon.discountType === 'percent'
+      ? Math.min(Math.round((baseAmountInr * appliedCoupon.discountValue) / 100), Math.max(0, baseAmountInr - 1))
+      : Math.min(Math.round(appliedCoupon.discountValue), Math.max(0, baseAmountInr - 1))
+    : 0;
+  const amountInInr = Math.max(0, baseAmountInr - discountInr);
   const amountPaise = Math.round(amountInInr * 100);
+
+  const handleApplyCoupon = async () => {
+    const code = couponInput.trim().toUpperCase();
+    if (!code) {
+      setCouponError('Enter a coupon code first.');
+      return;
+    }
+    setCouponError(null);
+    setCouponLoading(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/coupons/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, amountInr: baseAmountInr }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.valid) {
+        throw new Error(json.error || 'Invalid coupon code.');
+      }
+      setAppliedCoupon({
+        code: json.code,
+        discountType: json.discountType,
+        discountValue: json.discountValue,
+        discountInr: json.discountInr,
+      });
+      setCouponInput(json.code);
+    } catch (err) {
+      setAppliedCoupon(null);
+      setCouponError(err instanceof Error ? err.message : 'Could not apply coupon.');
+    } finally {
+      setCouponLoading(false);
+    }
+  };
 
   const validateShipping = (): { ok: boolean; error?: string; customer?: ShippingDetails } => {
     const clean: ShippingDetails = {
@@ -161,9 +212,10 @@ export const CartPage: React.FC = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          amount: amountPaise,
+          amount: Math.round(baseAmountInr * 100),
           currency: chargeCurrency,
           receipt: `cb_${Date.now()}`,
+          couponCode: appliedCoupon?.code || undefined,
           customer: customerSnapshot,
           items: items.map((it) => ({
             id: it.id,
@@ -665,7 +717,7 @@ export const CartPage: React.FC = () => {
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  marginBottom: 16,
+                  marginBottom: 14,
                   fontSize: 15,
                   color: '#575550',
                 }}
@@ -673,11 +725,112 @@ export const CartPage: React.FC = () => {
                 <span>{t('Delivery', '運費', 'Pagpapadala')}</span>
                 <span>{t('FREE (Digital / Calculated)', '免費（數位 / 依結帳計算）', 'LIBRE (Digital / Kinalkula)')}</span>
               </div>
+
+              {/* Coupon Code Box */}
+              <div
+                style={{
+                  background: '#F8F7FA',
+                  border: '1px solid #EAE6EE',
+                  borderRadius: 8,
+                  padding: '12px',
+                  marginBottom: 16,
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700, color: '#281A39', marginBottom: 8 }}>
+                  <Tag size={14} />
+                  <span>Have a coupon code?</span>
+                </div>
+                {appliedCoupon ? (
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      background: '#EBF7EE',
+                      border: '1px solid #B7E1C4',
+                      color: '#19703B',
+                      borderRadius: 6,
+                      padding: '8px 10px',
+                      fontSize: 13,
+                      fontWeight: 700,
+                    }}
+                  >
+                    <span>
+                      {appliedCoupon.code} applied (
+                      {appliedCoupon.discountType === 'percent'
+                        ? `${appliedCoupon.discountValue}% off`
+                        : `₹${appliedCoupon.discountValue} off`}
+                      )
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Remove coupon"
+                      onClick={() => {
+                        setAppliedCoupon(null);
+                        setCouponInput('');
+                        setCouponError(null);
+                      }}
+                      style={{ background: 'transparent', border: 'none', color: '#19703B', cursor: 'pointer', padding: 2 }}
+                    >
+                      <X size={15} />
+                    </button>
+                  </div>
+                ) : (
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <input
+                      type="text"
+                      value={couponInput}
+                      onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                      placeholder="Enter code (e.g. SAVE10)"
+                      aria-label="Coupon code"
+                      style={{
+                        flex: 1,
+                        height: 36,
+                        padding: '0 10px',
+                        borderRadius: 6,
+                        border: '1px solid #D8D5CD',
+                        fontSize: 13.5,
+                        textTransform: 'uppercase',
+                        background: '#FFFFFF',
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={handleApplyCoupon}
+                      disabled={couponLoading}
+                      className="cb-btn-secondary"
+                      style={{ height: 36, padding: '0 14px', fontSize: 13 }}
+                    >
+                      {couponLoading ? 'Checking…' : 'Apply'}
+                    </button>
+                  </div>
+                )}
+                {couponError && (
+                  <div style={{ color: '#991B1B', fontSize: 12.5, marginTop: 6 }}>{couponError}</div>
+                )}
+              </div>
+
+              {discountInr > 0 && (
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    marginBottom: 12,
+                    fontSize: 14.5,
+                    color: '#19703B',
+                    fontWeight: 600,
+                  }}
+                >
+                  <span>Discount ({appliedCoupon?.code})</span>
+                  <span>−₹{discountInr.toLocaleString('en-IN')}</span>
+                </div>
+              )}
+
               <div
                 style={{
                   borderTop: '1px solid #ECEAE4',
                   paddingTop: 14,
-                  marginBottom: currency !== 'INR' ? 6 : 18,
+                  marginBottom: currency !== 'INR' || discountInr > 0 ? 6 : 18,
                   display: 'flex',
                   justifyContent: 'space-between',
                   fontSize: 20,
@@ -685,9 +838,13 @@ export const CartPage: React.FC = () => {
                 }}
               >
                 <span>{t('Total', '總計', 'Kabuuan')}</span>
-                <span>{formatPrice(subtotal)} {currency}</span>
+                <span>
+                  {currency === 'INR'
+                    ? `₹${amountInInr.toLocaleString('en-IN')} INR`
+                    : `${formatPrice(subtotal)} ${currency}`}
+                </span>
               </div>
-              {currency !== 'INR' && (
+              {(currency !== 'INR' || discountInr > 0) && (
                 <div style={{ fontSize: 12.5, color: '#575550', marginBottom: 18 }}>
                   Payable via Razorpay in INR: <strong>₹{amountInInr.toLocaleString('en-IN')}</strong>
                 </div>

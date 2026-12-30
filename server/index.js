@@ -4,8 +4,12 @@ import cors from 'cors';
 import express from 'express';
 import Razorpay from 'razorpay';
 import {
+  createCoupon,
   createPendingOrder,
   createSupportTicket,
+  deleteCouponById,
+  findCouponByCode,
+  getAllCoupons,
   getAllOrders,
   getAllTickets,
   getAllUsers,
@@ -14,6 +18,7 @@ import {
   markOrderFailed,
   markOrderVerified,
   recordUserLogin,
+  toggleCouponActive,
 } from './storage.js';
 
 const app = express();
@@ -185,6 +190,65 @@ app.post('/api/record-login', async (req, res) => {
   }
 });
 
+const computeCouponDiscount = (coupon, subtotalInr) => {
+  if (!coupon) return { ok: false, error: 'Coupon code not found.' };
+  if (!coupon.active) return { ok: false, error: 'This coupon code is no longer active.' };
+  if (coupon.maxUses !== null && coupon.usedCount >= coupon.maxUses) {
+    return { ok: false, error: 'This coupon code has reached its usage limit.' };
+  }
+  if (subtotalInr < (coupon.minOrderInr || 0)) {
+    return {
+      ok: false,
+      error: `Minimum order of ₹${Number(coupon.minOrderInr).toLocaleString('en-IN')} required for ${coupon.code}.`,
+    };
+  }
+  const rawDiscount =
+    coupon.discountType === 'percent'
+      ? Math.round((subtotalInr * Number(coupon.discountValue)) / 100)
+      : Math.round(Number(coupon.discountValue));
+
+  const maxAllowed = Math.max(0, Math.floor(subtotalInr) - 1);
+  const discountInr = Math.min(Math.max(0, rawDiscount), maxAllowed);
+  const finalAmountInr = Math.max(1, Math.round(subtotalInr) - discountInr);
+
+  return { ok: true, discountInr, finalAmountInr };
+};
+
+// Public: validate coupon code on checkout
+app.post('/api/coupons/validate', async (req, res) => {
+  try {
+    const code = sanitizeText(req.body?.code, 40).toUpperCase();
+    const amountInr = Number(req.body?.amountInr);
+    if (!code) {
+      res.status(400).json({ error: 'Please enter a coupon code.' });
+      return;
+    }
+    if (!Number.isFinite(amountInr) || amountInr < 1) {
+      res.status(400).json({ error: 'Invalid cart total.' });
+      return;
+    }
+
+    const coupon = await findCouponByCode(code);
+    const result = computeCouponDiscount(coupon, amountInr);
+    if (!result.ok) {
+      res.status(400).json({ error: result.error });
+      return;
+    }
+
+    res.status(200).json({
+      valid: true,
+      code: coupon.code,
+      discountType: coupon.discountType,
+      discountValue: coupon.discountValue,
+      discountInr: result.discountInr,
+      finalAmountInr: result.finalAmountInr,
+    });
+  } catch (err) {
+    console.error('[coupon validate error]', err);
+    res.status(500).json({ error: 'Failed to validate coupon code.' });
+  }
+});
+
 // STEP 1: Create Razorpay Order & persist pending checkout + shipment details
 app.post('/api/create-order', async (req, res) => {
   try {
@@ -204,9 +268,10 @@ app.post('/api/create-order', async (req, res) => {
       items,
       displayCurrency,
       displaySubtotal,
+      couponCode,
     } = req.body ?? {};
 
-    const amountPaise = Number(amount);
+    let amountPaise = Number(amount);
     if (!Number.isFinite(amountPaise) || !Number.isInteger(amountPaise) || amountPaise < 100) {
       res.status(400).json({
         error: 'Invalid amount. Must be an integer of at least 100 paise.',
@@ -225,6 +290,28 @@ app.post('/api/create-order', async (req, res) => {
     const customerCheck = validateCustomer(customer);
     if (!customerCheck.valid) {
       res.status(400).json({ error: customerCheck.error });
+      return;
+    }
+
+    // Re-validate coupon server-side if provided
+    let appliedCouponCode = null;
+    let appliedDiscountInr = 0;
+    const rawCouponCode = sanitizeText(couponCode, 40).toUpperCase();
+    if (rawCouponCode) {
+      const coupon = await findCouponByCode(rawCouponCode);
+      const baseInr = Math.round(amountPaise / 100);
+      const calc = computeCouponDiscount(coupon, baseInr);
+      if (!calc.ok) {
+        res.status(400).json({ error: calc.error });
+        return;
+      }
+      appliedCouponCode = coupon.code;
+      appliedDiscountInr = calc.discountInr;
+      amountPaise = Math.round(calc.finalAmountInr * 100);
+    }
+
+    if (amountPaise < 100) {
+      res.status(400).json({ error: 'Final payable amount must be at least 100 paise.' });
       return;
     }
 
@@ -261,6 +348,8 @@ app.post('/api/create-order', async (req, res) => {
       currency: order.currency,
       displayCurrency: sanitizeText(displayCurrency, 10) || order.currency,
       displaySubtotal: Number(displaySubtotal) || 0,
+      couponCode: appliedCouponCode,
+      discountInr: appliedDiscountInr,
       items: safeItems,
       customer: customerCheck.customer,
       failureReason: null,
@@ -272,6 +361,8 @@ app.post('/api/create-order', async (req, res) => {
       order_id: order.id,
       amount: order.amount,
       currency: order.currency,
+      couponCode: appliedCouponCode,
+      discountInr: appliedDiscountInr,
     });
   } catch (err) {
     const statusCode = Number(err?.statusCode);
@@ -444,10 +535,11 @@ app.post('/api/support-ticket', async (req, res) => {
 
 app.get('/api/admin/dashboard', requireAdmin, async (_req, res) => {
   try {
-    const [users, orders, tickets] = await Promise.all([
+    const [users, orders, tickets, coupons] = await Promise.all([
       getAllUsers(),
       getAllOrders(),
       getAllTickets(),
+      getAllCoupons(),
     ]);
     const verifiedOrders = orders.filter(
       (o) => o.status === 'paid_verified' && o.razorpayVerified,
@@ -463,16 +555,106 @@ app.get('/api/admin/dashboard', requireAdmin, async (_req, res) => {
         verifiedOrders: verifiedOrders.length,
         pendingOrFailed: pendingOrders.length,
         totalTickets: tickets.length,
+        activeCoupons: coupons.filter((c) => c.active).length,
         totalRevenueInr,
       },
       users,
       orders,
       verifiedOrders,
       tickets,
+      coupons,
     });
   } catch (err) {
     console.error('[admin dashboard error]', err);
     res.status(500).json({ error: 'Failed to load admin records.' });
+  }
+});
+
+// Admin Coupon Management
+app.post('/api/admin/coupons', requireAdmin, async (req, res) => {
+  try {
+    const code = sanitizeText(req.body?.code, 40)
+      .toUpperCase()
+      .replace(/[^A-Z0-9_-]/g, '');
+    const discountType = req.body?.discountType === 'percent' ? 'percent' : 'fixed';
+    const discountValue = Number(req.body?.discountValue);
+    const minOrderInr = Math.max(0, Number(req.body?.minOrderInr) || 0);
+    const maxUsesRaw = req.body?.maxUses;
+    const maxUses =
+      maxUsesRaw === '' || maxUsesRaw === null || maxUsesRaw === undefined
+        ? null
+        : Math.max(1, Math.floor(Number(maxUsesRaw)));
+
+    if (!code || code.length < 3) {
+      res.status(400).json({ error: 'Coupon code must be at least 3 letters/numbers.' });
+      return;
+    }
+    if (!Number.isFinite(discountValue) || discountValue <= 0) {
+      res.status(400).json({ error: 'Discount value must be greater than 0.' });
+      return;
+    }
+    if (discountType === 'percent' && discountValue > 99) {
+      res.status(400).json({ error: 'Percentage discount must be between 1 and 99.' });
+      return;
+    }
+    if (maxUses !== null && (!Number.isFinite(maxUses) || maxUses < 1)) {
+      res.status(400).json({ error: 'Max uses must be a positive number or left blank.' });
+      return;
+    }
+
+    const existing = await findCouponByCode(code);
+    if (existing) {
+      res.status(409).json({ error: `Coupon code "${code}" already exists.` });
+      return;
+    }
+
+    const created = await createCoupon({
+      id: `cpn_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+      code,
+      discountType,
+      discountValue,
+      minOrderInr,
+      maxUses,
+      usedCount: 0,
+      active: true,
+      createdAt: new Date().toISOString(),
+    });
+
+    res.status(201).json({ coupon: created });
+  } catch (err) {
+    console.error('[admin create coupon error]', err);
+    res.status(500).json({ error: 'Failed to create coupon.' });
+  }
+});
+
+app.patch('/api/admin/coupons/:id', requireAdmin, async (req, res) => {
+  try {
+    const id = sanitizeText(req.params.id, 100);
+    const active = Boolean(req.body?.active);
+    const updated = await toggleCouponActive(id, active);
+    if (!updated) {
+      res.status(404).json({ error: 'Coupon not found.' });
+      return;
+    }
+    res.status(200).json({ coupon: updated });
+  } catch (err) {
+    console.error('[admin toggle coupon error]', err);
+    res.status(500).json({ error: 'Failed to update coupon.' });
+  }
+});
+
+app.delete('/api/admin/coupons/:id', requireAdmin, async (req, res) => {
+  try {
+    const id = sanitizeText(req.params.id, 100);
+    const deleted = await deleteCouponById(id);
+    if (!deleted) {
+      res.status(404).json({ error: 'Coupon not found.' });
+      return;
+    }
+    res.status(200).json({ success: true });
+  } catch (err) {
+    console.error('[admin delete coupon error]', err);
+    res.status(500).json({ error: 'Failed to delete coupon.' });
   }
 });
 
