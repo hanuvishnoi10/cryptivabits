@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { MessageSquare, Send, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -23,6 +24,7 @@ const BOT_REPLIES: Record<string, string> = {
 };
 
 export const ChatBotWidget: React.FC = () => {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const { t } = useLanguage();
@@ -32,6 +34,8 @@ export const ChatBotWidget: React.FC = () => {
       text: 'Hi 👋 Ask me about Cryptiva Bits features, models, or shipping.',
     },
   ]);
+
+  if (pathname !== '/') return null;
 
   const sendText = (text: string) => {
     const clean = text.trim();

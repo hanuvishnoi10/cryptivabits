@@ -45,6 +45,8 @@ export const ContactPage: React.FC = () => {
   const [orderRef, setOrderRef] = useState('');
   const [message, setMessage] = useState('');
   const [ticketId, setTicketId] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleCopy = (key: string, value: string) => {
     navigator.clipboard?.writeText(value).catch(() => {});
@@ -52,11 +54,39 @@ export const ContactPage: React.FC = () => {
     window.setTimeout(() => setCopiedKey(null), 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
-    const num = Math.floor(100000 + Math.random() * 900000);
-    setTicketId(`CB-${num}`);
+    setSubmitError(null);
+    setSubmitting(true);
+    try {
+      const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+      const res = await fetch(`${apiBase}/api/support-ticket`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          topic,
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          orderRef: orderRef.trim(),
+          message: message.trim(),
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ticketId) {
+        throw new Error(json.error || 'Could not submit your message. Please try again.');
+      }
+      setTicketId(json.ticketId);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit right now. Please contact us via WhatsApp or email.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetForm = () => {
@@ -624,9 +654,25 @@ export const ContactPage: React.FC = () => {
                     />
                   </div>
 
-                  <button type="submit" className="cb-btn-primary" style={{ gap: 8 }}>
+                  {submitError && (
+                    <div
+                      role="alert"
+                      style={{
+                        padding: '10px 12px',
+                        borderRadius: 6,
+                        background: '#FDECEC',
+                        border: '1px solid #F5C2C2',
+                        color: '#991B1B',
+                        fontSize: 13.5,
+                      }}
+                    >
+                      {submitError}
+                    </div>
+                  )}
+
+                  <button type="submit" className="cb-btn-primary" disabled={submitting} style={{ gap: 8 }}>
                     <Send size={16} />
-                    <span>{t('Submit Ticket', '提交客服工單')}</span>
+                    <span>{submitting ? 'Submitting…' : t('Submit Ticket', '提交客服工單')}</span>
                   </button>
                 </form>
               </>

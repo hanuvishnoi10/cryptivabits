@@ -20,6 +20,7 @@ import { UserManualPage } from './pages/UserManualPage';
 import { Guide4GPage } from './pages/Guide4GPage';
 import { CartPage } from './pages/CartPage';
 import { ContactPage } from './pages/ContactPage';
+import { AdminPage } from './pages/AdminPage';
 import {
   AiPlanPolicyPage,
   PrivacyPage,
@@ -89,6 +90,7 @@ const AppRoutes: React.FC = () => (
         <Route path="/s/f/why-can-t-my-7-cal" element={<Guide4GPage />} />
         <Route path="/s/f/why-can-t-my-cryptiva-bits" element={<Guide4GPage />} />
         <Route path="/cart-page" element={<CartPage />} />
+        <Route path="/blazen" element={<AdminPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/contact-us" element={<ContactPage />} />
         <Route path="/terms-and-conditions" element={<TermsPage />} />

@@ -158,7 +158,7 @@ const REVIEWS: Review[] = [
 export const ProductPlusPage: React.FC = () => {
   const { t } = useLanguage();
   const { currency, formatPrice } = useCurrency();
-  const { addItem } = useCart();
+  const { addItem, totalCount } = useCart();
   const { setEnlargeImage, setNotifyProduct } = useModals();
   const [searchParams] = useSearchParams();
   const addedPlan = searchParams.get('addedPlan');
@@ -191,30 +191,6 @@ export const ProductPlusPage: React.FC = () => {
             </Link>
           </p>
         </>
-      ),
-    },
-    {
-      title: t('SHIPPING INFO', '運送資訊'),
-      body: (
-        <p>
-          All orders are dispatched in 2–5 business days. Most regions arrive within 5–12 business days after dispatch. Please see our{' '}
-          <Link to="/shipping-policy" style={{ textDecoration: 'underline', fontWeight: 600 }}>
-            Shipping Policy
-          </Link>{' '}
-          for regional delivery estimates.
-        </p>
-      ),
-    },
-    {
-      title: t('RETURN & REFUND POLICY', '退貨與退款政策'),
-      body: (
-        <p>
-          Enjoy a 7-day return &amp; refund window and a 6-month hardware warranty on all calculator units. Digital AI Credits and Plans are non-refundable once delivered. See{' '}
-          <Link to="/return-refund-warranty-policy" style={{ textDecoration: 'underline', fontWeight: 600 }}>
-            Return, Refund &amp; Warranty Policy
-          </Link>
-          .
-        </p>
       ),
     },
     {
@@ -716,40 +692,7 @@ export const ProductPlusPage: React.FC = () => {
               )}
             </div>
 
-            {/* Bundle & Delivery Disclosure Summary */}
-            <div
-              style={{
-                background: '#FFFFFF',
-                borderRadius: 4,
-                border: '1px solid rgba(20, 20, 19, 0.1)',
-                padding: '16px 18px',
-                marginBottom: 22,
-                fontSize: 13.5,
-                lineHeight: 1.6,
-                color: '#3A3935',
-              }}
-            >
-              <div style={{ fontWeight: 700, color: '#141413', marginBottom: 6 }}>
-                Scientific calculator with separate premium AI access
-              </div>
-              <ul style={{ margin: '0 0 8px', paddingLeft: 18 }}>
-                <li><strong>Delivery in India:</strong> 1 to 28 calendar days from order confirmation (preparation, dispatch and transit combined).</li>
-                <li><strong>No commercial warranty:</strong> Cryptiva does not offer a commercial warranty on custom orders. Your legal rights remain unchanged.</li>
-              </ul>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, fontSize: 13, fontWeight: 600 }}>
-                <Link to="/importantnotice" style={{ color: '#141413', textDecoration: 'underline' }}>
-                  Product Disclosure
-                </Link>
-                <Link to="/terms-and-conditions" style={{ color: '#141413', textDecoration: 'underline' }}>
-                  Terms &amp; Conditions (v2.0)
-                </Link>
-                <Link to="/ai-plan-policy" style={{ color: '#141413', textDecoration: 'underline' }}>
-                  AI Plan Policy
-                </Link>
-              </div>
-            </div>
-
-            {/* 7 Accordions */}
+            {/* Product Accordions */}
             <div
               style={{
                 background: '#FFFFFF',
@@ -1014,32 +957,23 @@ export const ProductPlusPage: React.FC = () => {
         </section>
       </div>
 
-      {/* Sticky Mobile Bottom Buy Bar */}
+      {/* Sticky Mobile Bottom Bar */}
       <div className="cb-mobile-buy-bar">
         <div className="cb-mobile-buy-info">
           <div className="cb-mobile-buy-name">{selectedVariant.productName}</div>
           <div className="cb-mobile-buy-price">{formatPrice(selectedVariant.price)}</div>
         </div>
-        <button
-          type="button"
+        <Link
+          to="/cart-page"
           className="cb-btn-primary cb-mobile-buy-btn"
           style={{ gap: 6 }}
-          onClick={() => {
-            addItem({
-              id: `cryptiva-bits-${selectedVariant.id}`,
-              name: selectedVariant.productName,
-              variant: selectedVariant.label,
-              price: selectedVariant.price,
-              quantity: qty,
-              image: selectedVariant.image,
-            });
-            setJustAdded(true);
-            window.setTimeout(() => setJustAdded(false), 3500);
-          }}
         >
           <ShoppingBag size={16} />
-          <span>{t('Add to Cart', '加入購物車', 'Idagdag sa Cart')}</span>
-        </button>
+          <span>
+            {t('View Cart', '查看購物車', 'Tingnan ang Cart')}
+            {totalCount > 0 ? ` (${totalCount})` : ''}
+          </span>
+        </Link>
       </div>
     </div>
   );

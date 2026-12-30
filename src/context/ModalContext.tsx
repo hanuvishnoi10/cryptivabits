@@ -25,9 +25,18 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [enlargeImage, setEnlargeImage] = useState<string | null>(null);
 
   const loginAs = (email: string) => {
-    setUserEmail(email);
-    localStorage.setItem('cb_user_email', email);
+    const cleanEmail = email.trim();
+    setUserEmail(cleanEmail);
+    localStorage.setItem('cb_user_email', cleanEmail);
     setLoginOpen(false);
+    const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+    fetch(`${apiBase}/api/record-login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: cleanEmail }),
+    }).catch(() => {
+      // ignore if backend is offline
+    });
   };
 
   const logout = () => {
